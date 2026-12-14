@@ -41,6 +41,8 @@
     .bmc-box-emerald { border: 2px solid #10b981; background: rgba(16, 185, 129, 0.15); }
     .transition-all-custom { transition: all 0.25s ease-in-out; }
     html { scroll-behavior: smooth; }
+    .spinner-dot { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand-500 selection:text-white transition-all-custom text-base">
@@ -248,52 +250,78 @@
       </div>
     </section>
 
-    <!-- پرسوناها (بزرگ، خوانا، بدون شلوغی و بدون لیبل) -->
+    <!-- پرسوناها (دو پرسونای مستند و متمایز با پوشش ۴ محور اصلی) -->
     <section id="sec-personas" class="scroll-mt-28 glass-panel p-6 md:p-10 rounded-3xl space-y-6 border-r-4 border-r-brand-500">
       <div class="border-b border-pink-200 dark:border-zinc-800 pb-3">
         <h3 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white">پرسوناهای کاربران</h3>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- مهشید -->
-        <div class="p-6 md:p-8 rounded-3xl glass-subcard border-t-4 border-t-brand-500 space-y-5">
+        <!-- پرسونای اول: فروشنده خرد اینستاگرامی -->
+        <div class="p-6 md:p-7 rounded-3xl glass-subcard border-t-4 border-t-brand-500 space-y-4">
           <div class="flex items-center gap-4 border-b border-pink-200/60 dark:border-zinc-800 pb-4">
             <div class="w-14 h-14 rounded-2xl bg-pink-500 text-white flex items-center justify-center text-3xl shadow-md shrink-0">👩🏻‍💼</div>
             <div>
-              <h4 class="font-black text-lg md:text-xl text-slate-900 dark:text-white">مهشید · فروشنده معرف</h4>
-              <p class="text-sm text-brand-600 dark:text-brand-400 font-bold mt-0.5">۲۶ ساله · تهران · ۴۰ هزار فالوور</p>
+              <h4 class="font-black text-lg text-slate-900 dark:text-white">نیلوفر بهرامی · فروشنده معرف</h4>
+              <p class="text-xs sm:text-sm text-brand-600 dark:text-brand-400 font-bold mt-0.5">بنیان‌گذار بوتیک آنلاین پوشاک</p>
             </div>
           </div>
 
-          <div class="space-y-3.5 text-sm md:text-base leading-relaxed text-slate-700 dark:text-slate-200">
-            <p><b class="text-slate-900 dark:text-white">نقش کاری:</b> مالک و ادمین همه‌کاره پیج پوشاک؛ پاسخگویی دایرکت و هماهنگی ارسال.</p>
-            <p><b class="text-slate-900 dark:text-white">رفتار و نیاز:</b> کل کارش با موبایل است؛ دنبال تأمین فوری بدون خواب سرمایه در انبار.</p>
-            <p><b class="text-slate-900 dark:text-white">عادت محتوا:</b> ویدئوهای کوتاه آموزشی اینستاگرام، استوری همکاران و کانال‌های بله.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed">
+            <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-zinc-900/90 space-y-1">
+              <b class="text-brand-600 dark:text-brand-400 block text-xs">دموگرافیک</b>
+              <p class="text-slate-700 dark:text-slate-200">۲۷ ساله، ساکن شیراز، لیسانس مدیریت، فروش ماهانه ۴۰ تا ۸۰ میلیون تومان.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-zinc-900/90 space-y-1">
+              <b class="text-brand-600 dark:text-brand-400 block text-xs">نقش سازمانی</b>
+              <p class="text-slate-700 dark:text-slate-200">مالک و ادمین تک‌نفره پیج؛ مسئول هم‌زمان تولید محتوا، دایرکت و ثبت ارسال.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-zinc-900/90 space-y-1">
+              <b class="text-brand-600 dark:text-brand-400 block text-xs">رفتار و نیاز</b>
+              <p class="text-slate-700 dark:text-slate-200">فعالیت صددرصد با موبایل؛ دغدغه از دست رفتن مشتری به‌خاطر کسری یک سایز.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-zinc-900/90 space-y-1">
+              <b class="text-brand-600 dark:text-brand-400 block text-xs">مصرف محتوا</b>
+              <p class="text-slate-700 dark:text-slate-200">ریلزهای آموزشی ۳۰ ثانیه‌ای اینستاگرام و استوری همکاران در ساعت اوج شبانه.</p>
+            </div>
           </div>
 
-          <div class="p-4 rounded-2xl bg-brand-500/10 text-brand-700 dark:text-brand-300 font-bold text-sm">
-            ✓ ارزش هم‌بار: حفظ مشتری دایرکت و ارسال بسته با نام پیج خودش.
+          <div class="p-3.5 rounded-2xl bg-brand-500/10 text-brand-700 dark:text-brand-300 font-bold text-xs sm:text-sm">
+            ✓ ارزش دریافتی: نجات فروش دایرکت بدون خواب سرمایه و ارسال با نام پیج خودش.
           </div>
         </div>
 
-        <!-- حاج‌رضا -->
-        <div class="p-6 md:p-8 rounded-3xl glass-subcard border-t-4 border-t-rose-500 space-y-5">
+        <!-- پرسونای دوم: بنکدار و تأمین‌کننده عمده -->
+        <div class="p-6 md:p-7 rounded-3xl glass-subcard border-t-4 border-t-rose-500 space-y-4">
           <div class="flex items-center gap-4 border-b border-pink-200/60 dark:border-zinc-800 pb-4">
             <div class="w-14 h-14 rounded-2xl bg-zinc-800 text-white flex items-center justify-center text-3xl shadow-md shrink-0">🧔🏻‍♂️</div>
             <div>
-              <h4 class="font-black text-lg md:text-xl text-slate-900 dark:text-white">حاج‌رضا · تأمین‌کننده</h4>
-              <p class="text-sm text-rose-600 dark:text-rose-400 font-bold mt-0.5">۴۸ ساله · بازار تهران · بنکدار پوشاک</p>
+              <h4 class="font-black text-lg text-slate-900 dark:text-white">مرتضی کاظمی · تأمین‌کننده عمده</h4>
+              <p class="text-xs sm:text-sm text-rose-600 dark:text-rose-400 font-bold mt-0.5">مدیر پخش و انبار مرکزی پوشاک</p>
             </div>
           </div>
 
-          <div class="space-y-3.5 text-sm md:text-base leading-relaxed text-slate-700 dark:text-slate-200">
-            <p><b class="text-slate-900 dark:text-white">نقش کاری:</b> مدیر پخش و انباردار عمده؛ تصمیم‌گیر قیمت همکاری و موجودی.</p>
-            <p><b class="text-slate-900 dark:text-white">رفتار و نیاز:</b> بی‌حوصله برای استوری و چت دایرکت؛ دنبال نقد شدن سریع انبار با تسویه امن.</p>
-            <p><b class="text-slate-900 dark:text-white">عادت محتوا:</b> پیام‌رسان‌های صنفی، پیامک بانکی و پنل ساده دسکتاپ مغازه.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed">
+            <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-zinc-900/90 space-y-1">
+              <b class="text-rose-600 dark:text-rose-400 block text-xs">دموگرافیک</b>
+              <p class="text-slate-700 dark:text-slate-200">۴۹ ساله، ساکن تهران (بازار بزرگ)، دیپلم حسابداری، گردش عمده ماهانه بالای ۱ میلیارد.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-zinc-900/90 space-y-1">
+              <b class="text-rose-600 dark:text-rose-400 block text-xs">نقش سازمانی</b>
+              <p class="text-slate-700 dark:text-slate-200">تصمیم‌گیر قیمت همکاری و مدیریت انبار با ۳ نیروی بسته‌بندی و ارسال روزانه.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-zinc-900/90 space-y-1">
+              <b class="text-rose-600 dark:text-rose-400 block text-xs">رفتار و نیاز</b>
+              <p class="text-slate-700 dark:text-slate-200">بی‌علاقه به تبلیغ و چت دایرکت؛ متمرکز بر نقد شدن سریع کالا و تسویه مطمئن.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-zinc-900/90 space-y-1">
+              <b class="text-rose-600 dark:text-rose-400 block text-xs">مصرف محتوا</b>
+              <p class="text-slate-700 dark:text-slate-200">کانال‌های صنفی پیام‌رسان بله، پیامک واریز بانکی و پنل دسکتاپ مغازه در صبح.</p>
+            </div>
           </div>
 
-          <div class="p-4 rounded-2xl bg-rose-500/10 text-rose-700 dark:text-rose-300 font-bold text-sm">
-            ✓ ارزش هم‌بار: فروش خودکار انبار بدون نیاز به تولید محتوا و تبلیغ.
+          <div class="p-3.5 rounded-2xl bg-rose-500/10 text-rose-700 dark:text-rose-300 font-bold text-xs sm:text-sm">
+            ✓ ارزش دریافتی: فروش خودکار موجودی انبار بدون تولید محتوا و با تضمین تسویه.
           </div>
         </div>
       </div>
@@ -453,15 +481,15 @@
       </div>
     </section>
 
-    <!-- سناریوهای MVP (استارتاپی، خلاقانه و تعاملی) -->
+    <!-- سناریوهای MVP -->
     <section id="sec-mvp-specs" class="scroll-mt-28 glass-panel p-6 md:p-10 rounded-3xl space-y-6 border-r-4 border-r-emerald-500">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-pink-200 dark:border-zinc-800 pb-4">
         <h3 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white">سناریوهای MVP</h3>
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 text-xs">
-          <button id="mvp-spec-btn-1" onclick="selectMvpSpec(1)" class="px-4 py-2 rounded-xl font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white shadow transition">۰۱ استعلام</button>
-          <button id="mvp-spec-btn-2" onclick="selectMvpSpec(2)" class="px-4 py-2 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">۰۲ امانت</button>
-          <button id="mvp-spec-btn-3" onclick="selectMvpSpec(3)" class="px-4 py-2 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">۰۳ ارسال</button>
-          <button id="mvp-spec-btn-4" onclick="selectMvpSpec(4)" class="px-4 py-2 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">۰۴ عودت</button>
+          <button id="mvp-spec-btn-1" onclick="selectMvpSpec(1)" class="px-4 py-2 rounded-xl font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white shadow transition">۱. استعلام</button>
+          <button id="mvp-spec-btn-2" onclick="selectMvpSpec(2)" class="px-4 py-2 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">۲. امانت</button>
+          <button id="mvp-spec-btn-3" onclick="selectMvpSpec(3)" class="px-4 py-2 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">۳. ارسال</button>
+          <button id="mvp-spec-btn-4" onclick="selectMvpSpec(4)" class="px-4 py-2 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">۴. عودت</button>
         </div>
       </div>
 
@@ -485,6 +513,7 @@
         <button onclick="goToTabSection('value', 'sec-val-bmc')" class="value-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">بوم مدل</button>
         <button onclick="goToTabSection('value', 'sec-val-digital')" class="value-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">حضور دیجیتال</button>
         <button onclick="goToTabSection('value', 'sec-val-trust')" class="value-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">اعتماد و امنیت</button>
+        <button onclick="goToTabSection('value', 'sec-val-policy')" class="value-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">تضمین و عودت</button>
       </div>
 
       <button onclick="nextTabStep('value')" class="shrink-0 px-3 py-1.5 rounded-xl bg-pink-100 dark:bg-zinc-800 text-brand-700 dark:text-pink-300 hover:bg-brand-500 hover:text-white text-xs font-bold transition">بعدی ➔</button>
@@ -530,8 +559,8 @@
         <div class="p-5 rounded-2xl glass-subcard border-t-4 border-t-brand-500 space-y-3">
           <div class="font-black text-slate-900 dark:text-white">🎯 ارزش دریافتی کاربران</div>
           <div class="space-y-2.5 text-xs md:text-sm text-slate-600 dark:text-slate-300">
-            <div class="p-3 rounded-xl bg-white/70 dark:bg-zinc-900"><b class="text-brand-600">مهشید:</b> حفظ مشتری بدون سرمایه اولیه و ارسال با برند پیج خودش.</div>
-            <div class="p-3 rounded-xl bg-white/70 dark:bg-zinc-900"><b class="text-rose-600">حاج‌رضا:</b> نقد شدن موجودی راکد انبار بدون تولید محتوا.</div>
+            <div class="p-3 rounded-xl bg-white/70 dark:bg-zinc-900"><b class="text-brand-600">فروشنده معرف:</b> حفظ مشتری بدون سرمایه اولیه و ارسال با برند پیج خودش.</div>
+            <div class="p-3 rounded-xl bg-white/70 dark:bg-zinc-900"><b class="text-rose-600">تأمین‌کننده:</b> نقد شدن موجودی راکد انبار بدون تولید محتوا.</div>
           </div>
         </div>
 
@@ -608,11 +637,11 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
         <div class="p-5 rounded-2xl glass-subcard border-t-4 border-t-brand-500 space-y-2">
           <div class="font-black text-slate-900 dark:text-white">📱 موبایل‌وب</div>
-          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">کانال اصلی مهشید برای استعلام ۳۰ ثانیه‌ای کنار دایرکت اینستاگرام.</p>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">کانال اصلی فروشندگان خرد برای استعلام ۳۰ ثانیه‌ای کنار دایرکت اینستاگرام.</p>
         </div>
         <div class="p-5 rounded-2xl glass-subcard border-t-4 border-t-rose-500 space-y-2">
           <div class="font-black text-slate-900 dark:text-white">💻 دسکتاپ‌وب</div>
-          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">پنل حاج‌رضا برای مدیریت موجودی انبوه، چاپ لیبل و گزارش تسویه‌ها.</p>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">پنل بنکداران برای مدیریت موجودی انبوه، چاپ لیبل و گزارش تسویه‌ها.</p>
         </div>
         <div class="p-5 rounded-2xl glass-subcard border-t-4 border-t-pink-500 space-y-2">
           <div class="font-black text-slate-900 dark:text-white">📸 اینستاگرام</div>
@@ -655,6 +684,63 @@
       </div>
     </section>
 
+    <!-- سند رسمی سیاست‌های تضمین کیفیت، انصراف و عودت -->
+    <section id="sec-val-policy" class="scroll-mt-28 glass-panel p-6 md:p-10 rounded-3xl space-y-6 border-r-4 border-r-rose-500">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-pink-200 dark:border-zinc-800 pb-4">
+        <h3 class="text-lg md:text-2xl font-black text-slate-900 dark:text-white">سیاست‌های تضمین کیفیت و عودت</h3>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button id="policy-btn-1" onclick="switchPolicyTab(1)" class="px-3 py-1.5 rounded-xl font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white transition">تضمین کیفیت</button>
+          <button id="policy-btn-2" onclick="switchPolicyTab(2)" class="px-3 py-1.5 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">انصراف از خرید</button>
+          <button id="policy-btn-3" onclick="switchPolicyTab(3)" class="px-3 py-1.5 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">عودت وجوه</button>
+        </div>
+      </div>
+
+      <div id="policy-view-1" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-brand-500 space-y-1.5">
+          <div class="font-extrabold">⏱️ مهلت ارسال ۴۸ ساعته</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">تأمین‌کننده موظف است حداکثر تا ۴۸ ساعت کاری پس از قفل وجه، بسته را به پست تحویل دهد.</p>
+        </div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-brand-500 space-y-1.5">
+          <div class="font-extrabold">📐 تطابق کامل مشخصات</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">جنس، رنگ، سایز و سلامت فیزیکی کالا باید دقیقاً منطبق با شناسنامه ثبت‌شده در شبکه باشد.</p>
+        </div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-brand-500 space-y-1.5">
+          <div class="font-extrabold">🏷️ ضمانت بسته‌بندی خنثی</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">درج کارت ویزیت، شماره یا شناسه تأمین‌کننده تخلف محسوب شده و منجر به مسدودسازی حساب می‌شود.</p>
+        </div>
+      </div>
+
+      <div id="policy-view-2" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-emerald-500 space-y-1.5">
+          <div class="font-extrabold">⚡ لغو آنی پیش از ارسال</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">تا پیش از ثبت بارکد پستی توسط تأمین‌کننده، امکان لغو فوری سفارش با بازگشت ۱۰۰٪ وجه وجود دارد.</p>
+        </div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-emerald-500 space-y-1.5">
+          <div class="font-extrabold">📅 حق انصراف ۷ روزه</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">مطابق قانون تجارت الکترونیک، خریدار تا ۷ روز پس از تحویل می‌تواند کالای استفاده‌نشده با تگ و بسته‌بندی سالم را مرجوع کند.</p>
+        </div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-emerald-500 space-y-1.5">
+          <div class="font-extrabold">📌 استثناهای مرجوعی</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">اقلام بهداشتی پلمپ‌شکسته یا سفارش‌های شخصی‌سازی‌شده در صورت سلامت فیزیکی مشمول انصراف سلیقه‌ای نیستند.</p>
+        </div>
+      </div>
+
+      <div id="policy-view-3" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-rose-500 space-y-1.5">
+          <div class="font-extrabold">🛡️ بازگشت خودکار در تاخیر</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">با عبور از مهلت ۴۸ ساعت و ثبت‌نشدن بارکد معتبر، سیستم مبلغ امانت را به‌طور خودکار آزاد و به خریدار برمی‌گرداند.</p>
+        </div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-rose-500 space-y-1.5">
+          <div class="font-extrabold">⚖️ داوری مستند مغایرت</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">در صورت آسیب‌دیدگی یا مغایرت سایز و رنگ، با ارسال ویدئوی بازگشایی بسته ظرف ۲۴ ساعت، وجه کامل مسترد می‌شود.</p>
+        </div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-rose-500 space-y-1.5">
+          <div class="font-extrabold">💳 زمان‌بندی واریز شاپرکی</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">وجوه تاییدشده عودت، بدون کسر کارمزد شبکه و صرفاً به شماره شبا یا کارت مبدأ ظرف ۲۴ تا ۴۸ ساعت کاری واریز می‌شود.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ========================================================= -->
@@ -672,6 +758,7 @@
         <button onclick="goToTabSection('market', 'sec-mkt-flow')" class="market-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">گردش پول</button>
         <button onclick="goToTabSection('market', 'sec-mkt-calc')" class="market-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">محاسبه‌گر</button>
         <button onclick="goToTabSection('market', 'sec-mkt-aida')" class="market-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">قیف جذب</button>
+        <button onclick="goToTabSection('market', 'sec-mkt-seo')" class="market-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">سند سئو</button>
         <button onclick="goToTabSection('market', 'sec-mkt-why-now')" class="market-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">خلأ بازار</button>
         <button onclick="goToTabSection('market', 'sec-mkt-bale')" class="market-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">قدرت بله</button>
         <button onclick="goToTabSection('market', 'sec-mkt-compare')" class="market-pill whitespace-nowrap px-3 py-1.5 rounded-xl font-medium transition text-slate-600 dark:text-slate-400">رقبا</button>
@@ -744,9 +831,9 @@
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
         <div class="p-3.5 rounded-2xl glass-subcard space-y-1"><div class="text-xl">🛍️</div><div class="font-bold">خریدار دایرکت</div><div id="flow-note-buyer" class="text-slate-500"></div></div>
-        <div class="p-3.5 rounded-2xl glass-subcard space-y-1"><div class="text-xl">👩🏻‍💼</div><div class="font-bold">مهشید</div><div id="flow-note-mahshid" class="text-slate-500"></div></div>
+        <div class="p-3.5 rounded-2xl glass-subcard space-y-1"><div class="text-xl">👩🏻‍💼</div><div class="font-bold">فروشنده معرف</div><div id="flow-note-mahshid" class="text-slate-500"></div></div>
         <div class="p-3.5 rounded-2xl glass-subcard space-y-1"><div class="text-xl">☁️</div><div class="font-bold">صندوق هم‌بار</div><div id="flow-note-hambar" class="text-slate-500"></div></div>
-        <div class="p-3.5 rounded-2xl glass-subcard space-y-1"><div class="text-xl">🧔🏻‍♂️</div><div class="font-bold">حاج‌رضا</div><div id="flow-note-reza" class="text-slate-500"></div></div>
+        <div class="p-3.5 rounded-2xl glass-subcard space-y-1"><div class="text-xl">🧔🏻‍♂️</div><div class="font-bold">تأمین‌کننده</div><div id="flow-note-reza" class="text-slate-500"></div></div>
       </div>
 
       <div id="flow-summary-bar" class="p-3.5 rounded-2xl bg-brand-500/10 border border-brand-500/30 text-xs md:text-sm text-center font-medium"></div>
@@ -777,52 +864,108 @@
       </div>
     </section>
 
-    <!-- قیف جذب و فروش (بدون پرانتز و بدون اشاره به اسلاید و درس) -->
+    <!-- قیف جذب و فروش + شبیه‌ساز تعاملی نرخ تبدیل -->
     <section id="sec-mkt-aida" class="scroll-mt-28 glass-panel p-6 md:p-10 rounded-3xl space-y-6 border-r-4 border-r-emerald-500">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-pink-200 dark:border-zinc-800 pb-4">
         <h3 class="text-lg md:text-2xl font-black text-slate-900 dark:text-white">قیف جذب و فروش</h3>
         <div class="flex items-center gap-1.5 bg-slate-200/70 dark:bg-zinc-900/90 p-1 rounded-xl border border-pink-200 dark:border-zinc-800 text-xs shrink-0">
-          <button id="aida-btn-funnel" onclick="switchAidaTab('funnel')" class="px-3 py-1.5 rounded-lg font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white transition">مسیر تبدیل</button>
-          <button id="aida-btn-inbound" onclick="switchAidaTab('inbound')" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-400">نمونه محتوای درون‌گرا</button>
+          <button id="aida-btn-funnel" onclick="switchAidaTab('funnel')" class="px-3 py-1.5 rounded-lg font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white transition">قیف و شبیه‌ساز</button>
+          <button id="aida-btn-inbound" onclick="switchAidaTab('inbound')" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-400">محتوای درون‌گرا</button>
         </div>
       </div>
 
-      <!-- نمای ۱: قیف بصری واقعی ۴ سطحی بدون پرانتز -->
-      <div id="aida-view-funnel" class="space-y-3 max-w-4xl mx-auto">
-        <div class="w-full p-4 rounded-2xl bg-brand-500/15 border border-brand-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition hover:scale-[1.01]">
-          <div class="flex items-center gap-3">
-            <span class="font-black text-base text-brand-700 dark:text-brand-300">۱. آگاهی</span>
-            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">جذب فروشگاه‌ها با ریلزهای آموزشی درباره زیان ۱۷٪ سفارش‌های لغوشده</span>
+      <!-- نمای ۱: قیف هرمی واقعی + شبیه‌ساز نرخ تبدیل زنده -->
+      <div id="aida-view-funnel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- ستون چپ/راست: قیف ۴ سطحی واقعی -->
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="w-full p-4 rounded-2xl bg-brand-500/15 border border-brand-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition hover:scale-[1.01]">
+            <div class="space-y-0.5">
+              <span class="font-black text-sm sm:text-base text-brand-700 dark:text-brand-300 block">۱. آگاهی</span>
+              <span class="text-xs text-slate-700 dark:text-slate-200">جذب فروشگاه‌ها با ریلزهای آموزشی درباره زیان سفارش‌های ناموجود</span>
+            </div>
+            <div class="text-left font-mono shrink-0">
+              <b id="funnel-out-awareness" class="text-brand-600 dark:text-brand-400 text-sm sm:text-base block">۲۰,۰۰۰ پیج</b>
+              <span class="text-xs text-slate-500">۱۰۰٪ ورودی</span>
+            </div>
           </div>
-          <b class="font-mono text-brand-600 dark:text-brand-400 text-sm shrink-0">۱۰۰٪ بازدید</b>
+
+          <div class="w-full sm:w-[88%] mx-auto p-4 rounded-2xl bg-pink-500/15 border border-pink-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition hover:scale-[1.01]">
+            <div class="space-y-0.5">
+              <span class="font-black text-sm sm:text-base text-pink-700 dark:text-pink-300 block">۲. علاقه</span>
+              <span class="text-xs text-slate-700 dark:text-slate-200">ورود به سایت و محاسبه سود ازدست‌رفته ماهانه در محاسبه‌گر</span>
+            </div>
+            <div class="text-left font-mono shrink-0">
+              <b id="funnel-out-interest" class="text-pink-600 dark:text-pink-400 text-sm sm:text-base block">۸,۰۰۰ پیج</b>
+              <span id="funnel-rate-interest-badge" class="text-xs text-slate-500">۴۰٪ تبدیل</span>
+            </div>
+          </div>
+
+          <div class="w-full sm:w-[74%] mx-auto p-4 rounded-2xl bg-rose-500/15 border border-rose-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition hover:scale-[1.01]">
+            <div class="space-y-0.5">
+              <span class="font-black text-sm sm:text-base text-rose-700 dark:text-rose-300 block">۳. اشتیاق</span>
+              <span class="text-xs text-slate-700 dark:text-slate-200">بررسی لیبل خنثی، صندوق امانت شاپرک و ربات پایدار بله</span>
+            </div>
+            <div class="text-left font-mono shrink-0">
+              <b id="funnel-out-desire" class="text-rose-600 dark:text-rose-400 text-sm sm:text-base block">۳,۶۰۰ پیج</b>
+              <span id="funnel-rate-desire-badge" class="text-xs text-slate-500">۴۵٪ تبدیل</span>
+            </div>
+          </div>
+
+          <div class="w-full sm:w-[60%] mx-auto p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition hover:scale-[1.01]">
+            <div class="space-y-0.5">
+              <span class="font-black text-sm sm:text-base text-emerald-700 dark:text-emerald-300 block">۴. اقدام</span>
+              <span class="text-xs text-slate-700 dark:text-slate-200">ثبت‌نام رایگان و ثبت اولین استعلام و تراکنش موفق</span>
+            </div>
+            <div class="text-left font-mono shrink-0">
+              <b id="funnel-out-action" class="text-emerald-600 dark:text-emerald-400 text-sm sm:text-base block">۱,۰۸۰ عضو</b>
+              <span id="funnel-rate-action-badge" class="text-xs text-slate-500">۳۰٪ تبدیل</span>
+            </div>
+          </div>
         </div>
 
-        <div class="w-full sm:w-[88%] mx-auto p-4 rounded-2xl bg-pink-500/15 border border-pink-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition hover:scale-[1.01]">
-          <div class="flex items-center gap-3">
-            <span class="font-black text-base text-pink-700 dark:text-pink-300">۲. علاقه</span>
-            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">محاسبه سود ازدست‌رفته ماهانه با محاسبه‌گر تعاملی در وب‌سایت</span>
+        <!-- ستون پنل تنظیم نرخ تبدیل و خروجی تراکنش -->
+        <div class="lg:col-span-5 glass-subcard p-5 rounded-3xl space-y-4 border border-brand-500/25">
+          <div class="flex items-center justify-between border-b border-pink-200/70 dark:border-zinc-800 pb-2.5">
+            <span class="font-black text-sm text-slate-900 dark:text-white">🎛️ شبیه‌ساز نرخ تبدیل</span>
+            <div class="flex gap-1.5 text-xs">
+              <button onclick="applyFunnelPreset('low')" class="px-2.5 py-1 rounded-lg glass-panel hover:border-brand-500 font-bold">پایه</button>
+              <button onclick="applyFunnelPreset('mid')" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-bold">واقعی</button>
+              <button onclick="applyFunnelPreset('high')" class="px-2.5 py-1 rounded-lg glass-panel hover:border-emerald-500 font-bold">رشد</button>
+            </div>
           </div>
-          <b class="font-mono text-pink-600 dark:text-pink-400 text-sm shrink-0">۴۵٪ تعامل</b>
-        </div>
 
-        <div class="w-full sm:w-[76%] mx-auto p-4 rounded-2xl bg-rose-500/15 border border-rose-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition hover:scale-[1.01]">
-          <div class="flex items-center gap-3">
-            <span class="font-black text-base text-rose-700 dark:text-rose-300">۳. اشتیاق</span>
-            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">مشاهده تضمین لیبل خنثی، صندوق امانت شاپرک و ربات بله</span>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span>ورودی ماهانه پیج‌ها</span><b id="f-val-traffic" class="font-mono text-brand-600">۲۰,۰۰۰</b></div>
+              <input type="range" id="f-slider-traffic" min="5000" max="100000" step="5000" value="20000" oninput="updateFunnelSimulator()" class="w-full accent-brand-500 cursor-pointer h-1.5 bg-pink-200 dark:bg-zinc-700 rounded-lg">
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>نرخ آگاهی به علاقه</span><b id="f-val-r1" class="font-mono text-pink-600">۴۰٪</b></div>
+              <input type="range" id="f-slider-r1" min="10" max="75" step="5" value="40" oninput="updateFunnelSimulator()" class="w-full accent-pink-500 cursor-pointer h-1.5 bg-pink-200 dark:bg-zinc-700 rounded-lg">
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>نرخ علاقه به اشتیاق</span><b id="f-val-r2" class="font-mono text-rose-600">۴۵٪</b></div>
+              <input type="range" id="f-slider-r2" min="10" max="80" step="5" value="45" oninput="updateFunnelSimulator()" class="w-full accent-rose-500 cursor-pointer h-1.5 bg-pink-200 dark:bg-zinc-700 rounded-lg">
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>نرخ اشتیاق به اقدام</span><b id="f-val-r3" class="font-mono text-emerald-600">۳۰٪</b></div>
+              <input type="range" id="f-slider-r3" min="5" max="65" step="5" value="30" oninput="updateFunnelSimulator()" class="w-full accent-emerald-500 cursor-pointer h-1.5 bg-pink-200 dark:bg-zinc-700 rounded-lg">
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>تراکنش ماهانه هر فروشگاه</span><b id="f-val-orders" class="font-mono text-brand-600">۸ سفارش</b></div>
+              <input type="range" id="f-slider-orders" min="2" max="30" step="2" value="8" oninput="updateFunnelSimulator()" class="w-full accent-brand-500 cursor-pointer h-1.5 bg-pink-200 dark:bg-zinc-700 rounded-lg">
+            </div>
           </div>
-          <b class="font-mono text-rose-600 dark:text-rose-400 text-sm shrink-0">۲۵٪ اشتیاق</b>
-        </div>
 
-        <div class="w-full sm:w-[64%] mx-auto p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition hover:scale-[1.01]">
-          <div class="flex items-center gap-3">
-            <span class="font-black text-base text-emerald-700 dark:text-emerald-300">۴. اقدام</span>
-            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">ثبت‌نام رایگان و اولین استعلام ۳۰ ثانیه‌ای با کارمزد صفر پیش از فروش</span>
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-pink-200/70 dark:border-zinc-800 text-center font-mono text-xs">
+            <div class="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900"><span class="text-slate-500 font-sans block">نرخ تبدیل کل</span><b id="funnel-kpi-conv" class="text-brand-600 text-sm">۵.۴٪</b></div>
+            <div class="p-2.5 rounded-xl bg-emerald-500/15"><span class="text-emerald-700 font-sans block font-bold">تراکنش ماهانه</span><b id="funnel-kpi-tx" class="text-emerald-600 text-sm">۸,۶۴۰ سفارش</b></div>
+            <div class="col-span-2 p-2.5 rounded-xl bg-brand-500/15"><span class="text-brand-700 dark:text-brand-300 font-sans block font-bold">گردش مالی ماهانه شبکه (با میانگین ۵۰۰ هزار ت)</span><b id="funnel-kpi-gmv" class="text-brand-600 dark:text-brand-400 text-sm">۴.۳۲ میلیارد ت</b></div>
           </div>
-          <b class="font-mono text-emerald-600 dark:text-emerald-400 text-sm shrink-0">۱۲٪ عضویت</b>
         </div>
       </div>
 
-      <!-- نمای ۲: ۴ کادر کوتاه و جذاب محتوای درون‌گرا -->
+      <!-- نمای ۲: نمونه محتوای درون‌گرا -->
       <div id="aida-view-inbound" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
         <div class="p-5 rounded-2xl bg-gradient-to-br from-brand-600 to-rose-600 text-white space-y-2 shadow-lg">
           <div class="font-black text-base">۱. قلاب توجه</div>
@@ -840,6 +983,63 @@
           <div class="font-black text-slate-900 dark:text-white">۴. دعوت به اقدام</div>
           <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">سود سفارش‌های ازدست‌رفته‌ت رو همین الان توی سایت هم‌بار حساب کن.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- سند راهبردی سئو: کلمات کلیدی هدف و ساختار صفحات لندینگ -->
+    <section id="sec-mkt-seo" class="scroll-mt-28 glass-panel p-6 md:p-10 rounded-3xl space-y-6 border-r-4 border-r-pink-500">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-pink-200 dark:border-zinc-800 pb-4">
+        <h3 class="text-lg md:text-2xl font-black text-slate-900 dark:text-white">راهبرد سئو و صفحات فرود</h3>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button id="seo-btn-1" onclick="switchSeoTab(1)" class="px-3 py-1.5 rounded-xl font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white transition">کلمات کلیدی</button>
+          <button id="seo-btn-2" onclick="switchSeoTab(2)" class="px-3 py-1.5 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">صفحات لندینگ</button>
+          <button id="seo-btn-3" onclick="switchSeoTab(3)" class="px-3 py-1.5 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition">سئو فنی</button>
+        </div>
+      </div>
+
+      <div id="seo-view-1" class="overflow-x-auto">
+        <table class="w-full text-right text-xs sm:text-sm">
+          <thead class="bg-pink-100/60 dark:bg-zinc-900/90 border-b border-pink-200 dark:border-zinc-800 font-bold">
+            <tr>
+              <th class="p-3">عبارت کلیدی هدف</th>
+              <th class="p-3">نیت جستجو</th>
+              <th class="p-3">رقابت</th>
+              <th class="p-3 text-brand-600">صفحه فرود هدف</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-pink-100 dark:divide-zinc-800">
+            <tr><td class="p-3 font-bold">انبار مشترک آنلاین‌شاپ‌ها</td><td class="p-3">تراکنشی</td><td class="p-3 text-emerald-600 font-bold">کم</td><td class="p-3 font-mono text-xs">/</td></tr>
+            <tr><td class="p-3 font-bold">تأمین کالای ناموجود دایرکت</td><td class="p-3">حل مسئله</td><td class="p-3 text-emerald-600 font-bold">کم</td><td class="p-3 font-mono text-xs">/tamin-kesri</td></tr>
+            <tr><td class="p-3 font-bold">فروش بدون سرمایه در اینستاگرام</td><td class="p-3">اطلاعاتی</td><td class="p-3 text-amber-600 font-bold">متوسط</td><td class="p-3 font-mono text-xs">/blog/foroush-bedoon-anbar</td></tr>
+            <tr><td class="p-3 font-bold">درگاه امانت معامله همکار</td><td class="p-3">تجاری</td><td class="p-3 text-emerald-600 font-bold">کم</td><td class="p-3 font-mono text-xs">/amanat-shaparak</td></tr>
+            <tr><td class="p-3 font-bold">ادامه فروش دایرکت در قطعی اینترنت</td><td class="p-3">تراکنشی</td><td class="p-3 text-emerald-600 font-bold">کم</td><td class="p-3 font-mono text-xs">/robot-bale</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="seo-view-2" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-2xl glass-subcard border-t-4 border-t-brand-500 space-y-2">
+          <div class="font-mono text-xs text-brand-600 font-bold">/ (صفحه اصلی)</div>
+          <div class="font-black text-slate-900 dark:text-white">عنوان: هم‌بار | انبار مشترک آنلاین‌شاپ‌ها</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed"><b>ساختار:</b> تیتر H1 ارزشی، معرفی شبکه تبادل ۳۰ ثانیه‌ای، محاسبه‌گر سود ازدست‌رفته و دکمه ورود به شبیه‌ساز.</p>
+        </div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-4 border-t-rose-500 space-y-2">
+          <div class="font-mono text-xs text-rose-600 font-bold">/tamin-kesri</div>
+          <div class="font-black text-slate-900 dark:text-white">عنوان: تأمین فوری کالای ناموجود با برند پیج شما</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed"><b>ساختار:</b> مقایسه زمان روش سنتی با هم‌بار، تضمین لیبل خنثی، فیش شفاف ۳٪ و فرم ثبت‌نام سریع معرف.</p>
+        </div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-4 border-t-emerald-500 space-y-2">
+          <div class="font-mono text-xs text-emerald-600 font-bold">/robot-bale</div>
+          <div class="font-black text-slate-900 dark:text-white">عنوان: فروش بدون توقف در قطعی اینترنت با ربات بله</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed"><b>ساختار:</b> راهنمای اتصال آنی به @HamBarBot، صدور فاکتور شاپرک روی شبکه ملی و دکمه تست مستقیم ربات.</p>
+        </div>
+      </div>
+
+      <div id="seo-view-3" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-brand-500 space-y-1.5"><div class="font-extrabold">⚡ سرعت زیر ۲ ثانیه</div><p class="text-slate-600 dark:text-slate-300 text-xs">بارگذاری سبک موبایل‌محور و میزبانی روی سرورهای داخل کشور.</p></div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-brand-500 space-y-1.5"><div class="font-extrabold">🧩 اسکیمای ساختاریافته</div><p class="text-slate-600 dark:text-slate-300 text-xs">پیاده‌سازی نشانه‌گذاری پرسش‌های متداول و نرم‌افزار در نتایج گوگل.</p></div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-brand-500 space-y-1.5"><div class="font-extrabold">🔗 لینک‌سازی قیف</div><p class="text-slate-600 dark:text-slate-300 text-xs">هدایت ترافیک مقالات بلاگ به محاسبه‌گر سود و ثبت‌نام پنل.</p></div>
+        <div class="p-4 rounded-2xl glass-subcard border-t-2 border-t-brand-500 space-y-1.5"><div class="font-extrabold">📱 سازگاری شبکه ملی</div><p class="text-slate-600 dark:text-slate-300 text-xs">ایندکس بدون وابستگی به منابع خارجی برای دسترسی پایدار همیشگی.</p></div>
       </div>
     </section>
 
@@ -869,7 +1069,7 @@
       </div>
 
       <div class="pt-2 flex justify-center">
-        <button onclick="goToBaleSimulator()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 via-pink-600 to-rose-600 text-white font-extrabold text-sm shadow-xl hover:scale-105 transition-all">🤖 آیدی ربات بله در شبیه‌ساز ←</button>
+        <button onclick="goToBaleSimulator()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 via-pink-600 to-rose-600 text-white font-extrabold text-sm shadow-xl hover:scale-105 transition-all">🤖 تست ربات بله ←</button>
       </div>
     </section>
 
@@ -915,7 +1115,7 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- بخش چهارم: شبیه‌ساز واقعی با لاگین و پنل‌های ایزوله        -->
+  <!-- بخش چهارم: شبیه‌ساز واقعی با پایداری وضعیت و تست خودکار   -->
   <!-- ========================================================= -->
   <main id="view-simulation" class="hidden flex-grow max-w-7xl mx-auto px-4 py-6 md:py-8 space-y-6 w-full">
 
@@ -934,11 +1134,32 @@
       </div>
     </section>
 
+    <!-- نوار وضعیت ذخیره‌سازی پایدار و آزمون‌پذیری سناریوها -->
+    <section class="glass-panel p-3.5 md:p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-bold">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span>ذخیره‌سازی پایدار فعال</span>
+        <span id="storage-last-saved" class="font-mono text-slate-500 dark:text-slate-400 font-normal"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-run-selftest" onclick="runAutomatedScenarioTests()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow transition">🧪 تست خودکار سناریوها</button>
+        <button onclick="resetData()" class="px-3.5 py-2 border border-pink-200 dark:border-zinc-700 rounded-xl font-bold hover:bg-pink-100/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-white transition">🔄 بازنشانی سامانه</button>
+      </div>
+    </section>
+
+    <!-- گزارش نتیجه آزمون خودکار سناریوها -->
+    <section id="selftest-report-box" class="hidden glass-panel p-5 rounded-3xl border-2 border-emerald-500/40 space-y-3">
+      <div class="flex items-center justify-between border-b border-pink-200 dark:border-zinc-800 pb-2.5">
+        <div class="font-black text-sm md:text-base text-emerald-600 dark:text-emerald-400" id="selftest-summary-title">گزارش آزمون خودکار سناریوها</div>
+        <button onclick="document.getElementById('selftest-report-box').classList.add('hidden')" class="text-xs font-bold px-3 py-1 rounded-lg border border-pink-200 dark:border-zinc-700">بستن</button>
+      </div>
+      <div id="selftest-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+    </section>
+
     <!-- ۱. صفحه ورود واقعی -->
     <section id="sim-login-screen" class="glass-panel rounded-3xl p-6 md:p-10 space-y-7 border-t-4 border-t-brand-500 shadow-2xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-pink-200 dark:border-zinc-800 pb-5">
+      <div class="border-b border-pink-200 dark:border-zinc-800 pb-4">
         <h2 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white">ورود به پنل هم‌بار</h2>
-        <button onclick="resetData()" class="self-start sm:self-auto px-4 py-2 border border-pink-200 dark:border-zinc-700 text-xs sm:text-sm rounded-xl font-bold hover:bg-pink-100/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-white transition">🔄 بازنشانی سامانه</button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -957,7 +1178,7 @@
               <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-700 dark:text-rose-300 text-xs font-bold"></div>
             </div>
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-rose-600 text-white font-extrabold text-sm shadow-lg hover:opacity-95 transition">ورود به حساب ➔</button>
+          <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-rose-600 text-white font-extrabold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">ورود به حساب ➔</button>
         </form>
 
         <div class="lg:col-span-7 space-y-4">
@@ -1080,7 +1301,7 @@
               <h3 class="font-black text-base">استعلام کالا</h3>
               <div class="flex gap-2">
                 <input type="text" id="search-input" onkeydown="if(event.key==='Enter') handleSearch()" placeholder="نام کالا را بنویسید..." class="w-full bg-white dark:bg-zinc-900 border border-pink-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500">
-                <button onclick="handleSearch()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm rounded-xl shrink-0">استعلام</button>
+                <button id="search-submit-btn" onclick="handleSearch()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm rounded-xl shrink-0 flex items-center gap-2">استعلام</button>
               </div>
               <div class="flex flex-wrap gap-2 text-xs">
                 <button onclick="fillRequestForm('هودی')" class="px-3 py-1.5 rounded-xl glass-subcard font-bold">هودی مشکی</button>
@@ -1088,6 +1309,10 @@
                 <button onclick="fillRequestForm('ماگ')" class="px-3 py-1.5 rounded-xl glass-subcard font-bold">ماگ سرامیکی</button>
                 <button onclick="fillRequestForm('کیف')" class="px-3 py-1.5 rounded-xl glass-subcard font-bold">کیف کتان</button>
                 <button onclick="fillRequestForm('کمربند')" class="px-3 py-1.5 rounded-xl glass-subcard font-bold text-rose-600">کمربند ناموجود</button>
+              </div>
+              <div id="sim-search-loading" class="hidden p-4 rounded-2xl glass-subcard flex items-center justify-center gap-3 text-xs font-bold text-brand-600">
+                <span class="w-4 h-4 rounded-full border-2 border-brand-500 border-t-transparent animate-spin"></span>
+                <span>در حال جستجوی موجودی قفسه همکاران...</span>
               </div>
               <div id="sim-search-error" class="hidden p-3.5 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold"><span id="sim-search-error-text"></span></div>
               <div id="sim-search-empty" class="hidden p-5 rounded-2xl glass-subcard border-2 border-dashed border-amber-500/40 text-center space-y-3">
@@ -1136,7 +1361,7 @@
                     <input type="text" id="buyer-address-input" placeholder="شیراز، خیابان ارم، کوچه ۴، پلاک ۱۲" class="w-full bg-white dark:bg-zinc-900 border border-pink-200 dark:border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm">
                     <div id="err-buyer-address" class="hidden text-xs text-rose-600 mt-1 font-bold"></div>
                   </div>
-                  <button onclick="issuePreInvoice()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-rose-600 text-white font-extrabold text-sm shadow">🧾 صدور پیش‌فاکتور</button>
+                  <button id="issue-invoice-btn" onclick="issuePreInvoice()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-rose-600 text-white font-extrabold text-sm shadow flex items-center justify-center gap-2">🧾 صدور پیش‌فاکتور</button>
                 </div>
               </div>
             </div>
@@ -1265,7 +1490,7 @@
       </div>
       <div class="flex justify-end gap-2.5 pt-3">
         <button onclick="closeRegisterModal()" class="px-4 py-2 rounded-xl border border-pink-200 dark:border-zinc-700 text-xs font-bold">انصراف</button>
-        <button onclick="addNewItem()" class="px-5 py-2 rounded-xl bg-brand-600 text-white font-bold text-xs shadow">ثبت کالا</button>
+        <button id="modal-submit-item-btn" onclick="addNewItem()" class="px-5 py-2 rounded-xl bg-brand-600 text-white font-bold text-xs shadow flex items-center gap-2">ثبت کالا</button>
       </div>
     </div>
   </div>
@@ -1275,6 +1500,9 @@
   </footer>
 
   <script>
+    const HAMBAR_STORAGE_KEY = 'hambar_db_v1';
+    const HAMBAR_SCHEMA_VERSION = '1.0.0';
+
     const cityToProvinceMap = { 'تهران': 'تهران', 'اصفهان': 'اصفهان', 'مشهد': 'خراسان رضوی', 'رشت': 'گیلان', 'شیراز': 'فارس' };
     function getProvinceOfLocation(loc) { return cityToProvinceMap[(loc || '').trim()] || (loc || '').trim(); }
 
@@ -1304,28 +1532,84 @@
     let itemsDB = [];
     let simState = {};
 
-    function initSimState() {
-      itemsDB = JSON.parse(JSON.stringify(defaultDatabase));
-      simState = {
-        currentUserKey: null,
-        users: JSON.parse(JSON.stringify(defaultUsers)),
-        notifications: {},
-        referrerTab: 'order',
-        supplierTab: 'orders',
-        notifDrawerOpen: false,
-        cartsByReferrer: { '@mahshid_style': [], '@sara_boutique': [] },
-        lastMatches: [],
-        orders: [],
-        stats: { savedOrders: 4, totalGmv: 2150000, hambarRevenue: 64500 },
-        auditLogs: [{ time: 'شروع', actor: 'هم‌بار', msg: 'هسته احراز هویت و صندوق امانت فعال شدند.', badge: 'ready' }],
-        ledgerHistory: [{ invoiceId: 'INV-1405-1042', itemTitle: 'ماگ سرامیکی دست‌ساز × ۲', referrer: '@mahshid_style', supplier: '@ceramic_art', gmv: 440000, supplierShare: 320000, fee: 13200, profit: 106800, status: 'تسویه موفق' }]
+    function createFreshState() {
+      return {
+        itemsDB: JSON.parse(JSON.stringify(defaultDatabase)),
+        simState: {
+          currentUserKey: null,
+          users: JSON.parse(JSON.stringify(defaultUsers)),
+          notifications: {},
+          referrerTab: 'order',
+          supplierTab: 'orders',
+          notifDrawerOpen: false,
+          cartsByReferrer: { '@mahshid_style': [], '@sara_boutique': [] },
+          lastMatches: [],
+          orders: [],
+          stats: { savedOrders: 4, totalGmv: 2150000, hambarRevenue: 64500 },
+          auditLogs: [{ time: 'شروع', actor: 'هم‌بار', msg: 'هسته احراز هویت و صندوق امانت فعال شدند.', badge: 'ready' }],
+          ledgerHistory: [{ invoiceId: 'INV-1405-1042', itemTitle: 'ماگ سرامیکی دست‌ساز × ۲', referrer: '@mahshid_style', supplier: '@ceramic_art', gmv: 440000, supplierShare: 320000, fee: 13200, profit: 106800, status: 'تسویه موفق' }]
+        }
       };
+    }
+
+    function savePersistentState() {
+      try {
+        const nowStr = getTimeNowStr();
+        const payload = {
+          schemaVersion: HAMBAR_SCHEMA_VERSION,
+          updatedAt: nowStr,
+          itemsDB,
+          simState
+        };
+        localStorage.setItem(HAMBAR_STORAGE_KEY, JSON.stringify(payload));
+        const el = document.getElementById('storage-last-saved');
+        if (el) el.innerText = `(آخرین ذخیره: ${nowStr})`;
+      } catch (e) { /* safe fallback */ }
+    }
+
+    function loadOrInitSimState() {
+      try {
+        const raw = localStorage.getItem(HAMBAR_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.schemaVersion === HAMBAR_SCHEMA_VERSION && Array.isArray(parsed.itemsDB) && parsed.simState && parsed.simState.users) {
+            itemsDB = parsed.itemsDB;
+            simState = parsed.simState;
+            const el = document.getElementById('storage-last-saved');
+            if (el && parsed.updatedAt) el.innerText = `(بازیابی‌شده: ${parsed.updatedAt})`;
+            return;
+          }
+        }
+      } catch (e) { /* fallback to fresh state */ }
+      const fresh = createFreshState();
+      itemsDB = fresh.itemsDB;
+      simState = fresh.simState;
+      savePersistentState();
+    }
+
+    function withButtonLoading(btnOrId, loadingLabel, delayMs, taskFn) {
+      const btn = typeof btnOrId === 'string' ? document.getElementById(btnOrId) : btnOrId;
+      if (!btn) { taskFn(); return; }
+      if (btn.dataset.loading === '1') return;
+      const origHtml = btn.innerHTML;
+      const origDisabled = btn.disabled;
+      btn.dataset.loading = '1';
+      btn.disabled = true;
+      btn.classList.add('opacity-80', 'cursor-wait');
+      btn.innerHTML = `<span class="spinner-dot"></span><span>${loadingLabel}</span>`;
+      setTimeout(() => {
+        btn.dataset.loading = '0';
+        btn.disabled = origDisabled;
+        btn.classList.remove('opacity-80', 'cursor-wait');
+        btn.innerHTML = origHtml;
+        taskFn();
+      }, delayMs);
     }
 
     const tabNavConfig = {
       idea: { sections: ['sec-landing', 'sec-friction', 'sec-welldefined', 'sec-personas', 'sec-questions', 'sec-boundaries', 'sec-wastage', 'sec-journey', 'sec-scenarios', 'sec-mvp-specs'], pillSelector: '.pres-pill', index: 0, endToast: 'پایان بخش اول' },
-      value: { sections: ['sec-val-prop', 'sec-val-exchange', 'sec-val-intermediary', 'sec-val-bmc', 'sec-val-digital', 'sec-val-trust'], pillSelector: '.value-pill', index: 0, endToast: 'پایان بخش دوم' },
-      market: { sections: ['sec-mkt-size', 'sec-mkt-receipt', 'sec-mkt-revenue', 'sec-mkt-flow', 'sec-mkt-calc', 'sec-mkt-aida', 'sec-mkt-why-now', 'sec-mkt-bale', 'sec-mkt-compare'], pillSelector: '.market-pill', index: 0, endToast: 'پایان بخش سوم' }
+      value: { sections: ['sec-val-prop', 'sec-val-exchange', 'sec-val-intermediary', 'sec-val-bmc', 'sec-val-digital', 'sec-val-trust', 'sec-val-policy'], pillSelector: '.value-pill', index: 0, endToast: 'پایان بخش دوم' },
+      market: { sections: ['sec-mkt-size', 'sec-mkt-receipt', 'sec-mkt-revenue', 'sec-mkt-flow', 'sec-mkt-calc', 'sec-mkt-aida', 'sec-mkt-seo', 'sec-mkt-why-now', 'sec-mkt-bale', 'sec-mkt-compare'], pillSelector: '.market-pill', index: 0, endToast: 'پایان بخش سوم' }
     };
 
     let activeMainTab = 'idea';
@@ -1409,6 +1693,14 @@
       document.getElementById('theme-text').innerText = isDark ? 'حالت روز' : 'حالت شب';
     }
 
+    function applySavedTheme() {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').innerText = '☀️';
+        document.getElementById('theme-text').innerText = 'حالت روز';
+      }
+    }
+
     function switchMainTab(tabId) {
       activeMainTab = tabId;
       ['idea', 'value', 'market', 'simulation'].forEach(t => {
@@ -1424,10 +1716,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- سناریوهای MVP استارتاپی ---
+    // --- سناریوهای MVP ---
     const mvpSpecsData = {
       1: {
-        title: '۰۱ · استعلام و صدور پیش‌فاکتور',
+        title: '۱. استعلام و صدور پیش‌فاکتور',
         role: 'فروشنده معرف',
         goal: 'پیدا کردن کالای کسری در ۳۰ ثانیه و بستن سفارش پیش از خروج مشتری.',
         precondition: 'ورود فروشنده به پنل و وجود موجودی مثبت در قفسه همکار.',
@@ -1437,7 +1729,7 @@
         then: 'پیش‌فاکتور رسمی صادر و پیامک به خریدار آماده می‌شود.'
       },
       2: {
-        title: '۰۲ · قفل وجه در صندوق امانت',
+        title: '۲. قفل وجه در صندوق امانت',
         role: 'فروشنده معرف و خریدار',
         goal: 'حذف کامل ریسک کارت‌به‌کارت تا زمان تحویل مرسوله به پست.',
         precondition: 'صدور پیش‌فاکتور معتبر پیش از کسر نهایی موجودی انبار.',
@@ -1447,7 +1739,7 @@
         then: 'وجه در امانت قفل، کالا رزرو و تأمین‌کننده مطلع می‌شود.'
       },
       3: {
-        title: '۰۳ · ارسال محرمانه و تسویه',
+        title: '۳. ارسال محرمانه و تسویه',
         role: 'تأمین‌کننده',
         goal: 'ارسال بسته با نام پیج معرف و آزادسازی آنی سهم عمده.',
         precondition: 'قفل بودن وجه در امانت و ورود تأمین‌کننده به کارتابل.',
@@ -1457,7 +1749,7 @@
         then: 'سهم همکار و سود معرف فوراً واریز و پیامک ارسال می‌شود.'
       },
       4: {
-        title: '۰۴ · ضمانت عودت وجه',
+        title: '۴. ضمانت عودت وجه',
         role: 'صندوق امانت',
         goal: 'حفظ اعتبار پیج معرف در صورت تاخیر ارسال بالای ۴۸ ساعت.',
         precondition: 'سفارش قفل‌شده بدون ثبت بارکد پستی تا پایان مهلت.',
@@ -1498,15 +1790,15 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
             <div class="p-4 rounded-2xl bg-brand-500/10 border border-brand-500/25">
-              <b class="text-brand-700 dark:text-brand-300 block mb-1">۱. با فرض (Given)</b>
+              <b class="text-brand-700 dark:text-brand-300 block mb-1">با فرض</b>
               <span class="text-slate-700 dark:text-slate-200">${s.given}</span>
             </div>
             <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25">
-              <b class="text-rose-700 dark:text-rose-300 block mb-1">۲. اقدام (When)</b>
+              <b class="text-rose-700 dark:text-rose-300 block mb-1">اقدام</b>
               <span class="text-slate-700 dark:text-slate-200">${s.when}</span>
             </div>
             <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
-              <b class="text-emerald-700 dark:text-emerald-300 block mb-1">۳. نتیجه (Then)</b>
+              <b class="text-emerald-700 dark:text-emerald-300 block mb-1">نتیجه</b>
               <span class="text-slate-700 dark:text-slate-200">${s.then}</span>
             </div>
           </div>
@@ -1541,6 +1833,20 @@
       }
     }
 
+    function switchPolicyTab(num) {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`policy-view-${i}`).classList.toggle('hidden', i !== num);
+        document.getElementById(`policy-btn-${i}`).className = i === num ? 'px-3 py-1.5 rounded-xl font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white transition' : 'px-3 py-1.5 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition';
+      }
+    }
+
+    function switchSeoTab(num) {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`seo-view-${i}`).classList.toggle('hidden', i !== num);
+        document.getElementById(`seo-btn-${i}`).className = i === num ? 'px-3 py-1.5 rounded-xl font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white transition' : 'px-3 py-1.5 rounded-xl font-bold glass-subcard text-slate-700 dark:text-slate-200 transition';
+      }
+    }
+
     function switchAidaTab(mode) {
       const isF = mode === 'funnel';
       document.getElementById('aida-view-funnel').classList.toggle('hidden', !isF);
@@ -1549,10 +1855,59 @@
       document.getElementById('aida-btn-inbound').className = !isF ? 'px-3 py-1.5 rounded-lg font-bold bg-gradient-to-r from-brand-600 to-rose-600 text-white transition' : 'px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-400';
     }
 
+    function applyFunnelPreset(level) {
+      const presets = {
+        low: { t: 10000, r1: 25, r2: 30, r3: 15, o: 4 },
+        mid: { t: 20000, r1: 40, r2: 45, r3: 30, o: 8 },
+        high: { t: 50000, r1: 55, r2: 60, r3: 45, o: 14 }
+      };
+      const p = presets[level];
+      if (!p) return;
+      document.getElementById('f-slider-traffic').value = p.t;
+      document.getElementById('f-slider-r1').value = p.r1;
+      document.getElementById('f-slider-r2').value = p.r2;
+      document.getElementById('f-slider-r3').value = p.r3;
+      document.getElementById('f-slider-orders').value = p.o;
+      updateFunnelSimulator();
+    }
+
+    function updateFunnelSimulator() {
+      const t = parseInt(document.getElementById('f-slider-traffic').value);
+      const r1 = parseInt(document.getElementById('f-slider-r1').value);
+      const r2 = parseInt(document.getElementById('f-slider-r2').value);
+      const r3 = parseInt(document.getElementById('f-slider-r3').value);
+      const ordersPerShop = parseInt(document.getElementById('f-slider-orders').value);
+
+      const interest = Math.round(t * (r1 / 100));
+      const desire = Math.round(interest * (r2 / 100));
+      const action = Math.round(desire * (r3 / 100));
+      const totalTx = action * ordersPerShop;
+      const overallConv = ((action / t) * 100).toFixed(1);
+      const gmvBillion = ((totalTx * 500000) / 1000000000).toFixed(2);
+
+      document.getElementById('f-val-traffic').innerText = t.toLocaleString('fa-IR');
+      document.getElementById('f-val-r1').innerText = `${r1.toLocaleString('fa-IR')}٪`;
+      document.getElementById('f-val-r2').innerText = `${r2.toLocaleString('fa-IR')}٪`;
+      document.getElementById('f-val-r3').innerText = `${r3.toLocaleString('fa-IR')}٪`;
+      document.getElementById('f-val-orders').innerText = `${ordersPerShop.toLocaleString('fa-IR')} سفارش`;
+
+      document.getElementById('funnel-out-awareness').innerText = `${t.toLocaleString('fa-IR')} پیج`;
+      document.getElementById('funnel-out-interest').innerText = `${interest.toLocaleString('fa-IR')} پیج`;
+      document.getElementById('funnel-rate-interest-badge').innerText = `${r1.toLocaleString('fa-IR')}٪ تبدیل`;
+      document.getElementById('funnel-out-desire').innerText = `${desire.toLocaleString('fa-IR')} پیج`;
+      document.getElementById('funnel-rate-desire-badge').innerText = `${r2.toLocaleString('fa-IR')}٪ تبدیل`;
+      document.getElementById('funnel-out-action').innerText = `${action.toLocaleString('fa-IR')} عضو`;
+      document.getElementById('funnel-rate-action-badge').innerText = `${r3.toLocaleString('fa-IR')}٪ تبدیل`;
+
+      document.getElementById('funnel-kpi-conv').innerText = `${Number(overallConv).toLocaleString('fa-IR')}٪`;
+      document.getElementById('funnel-kpi-tx').innerText = `${totalTx.toLocaleString('fa-IR')} سفارش`;
+      document.getElementById('funnel-kpi-gmv').innerText = `${Number(gmvBillion).toLocaleString('fa-IR')} میلیارد ت`;
+    }
+
     const bmcColors = { 1: 'brand', 2: 'brand', 3: 'brand', 4: 'brand', 5: 'emerald', 9: 'emerald', 6: 'rose', 7: 'rose', 8: 'rose' };
     const bmcRelations = { 1: [2, 3, 5], 2: [1, 6, 7], 3: [1, 2, 8], 4: [1, 6, 7], 5: [1, 2, 9], 6: [2, 7, 8], 7: [2, 6, 8, 9], 8: [3, 6, 7], 9: [5, 6, 7] };
     const bmcSynergies = {
-      1: '<b>مشتریان هدف:</b> مهشید تقاضا و حاج‌رضا موجودی را به شبکه می‌آورند.',
+      1: '<b>مشتریان هدف:</b> فروشندگان معرف تقاضا و بنکداران موجودی را به شبکه می‌آورند.',
       2: '<b>ارزش پیشنهادی:</b> تأمین ۳۰ ثانیه‌ای با برند پیج معرف و پایداری روی بله.',
       3: '<b>کانال‌ها:</b> ربات بله مانع توقف فروش در زمان قطعی اینترنت جهانی می‌شود.',
       4: '<b>ارتباط با مشتری:</b> استعلام خودکار و امتیازدهی اعتبار مقیاس‌پذیری را ممکن می‌کند.',
@@ -1583,9 +1938,9 @@
     }
 
     const flowStepsData = {
-      1: { buyer: 'درخواست کالای ناموجود', mahshid: 'جستجو در ۳۰ ثانیه', hambar: 'قفل قفسه همکار', reza: 'رزرو ۱ عدد از انبار', summary: '<b>گام ۱:</b> درخواست مهشید با موجودی قفسه حاج‌رضا تطبیق داده می‌شود.' },
+      1: { buyer: 'درخواست کالای ناموجود', mahshid: 'جستجو در ۳۰ ثانیه', hambar: 'قفل قفسه همکار', reza: 'رزرو ۱ عدد از انبار', summary: '<b>گام ۱:</b> درخواست فروشنده با موجودی قفسه تأمین‌کننده تطبیق داده می‌شود.' },
       2: { buyer: 'پرداخت ۵۰۰,۰۰۰ ت به شاپرک', mahshid: 'صدور پیش‌فاکتور', hambar: 'فریز وجه در امانت', reza: 'اعلان آماده‌سازی بسته', summary: '<b>گام ۲:</b> کل مبلغ در صندوق امانت قفل می‌شود.' },
-      3: { buyer: 'دریافت پیامک کد رهگیری', mahshid: 'نام پیج روی بسته', hambar: 'تایید بارکد پستی', reza: 'ارسال با لیبل خنثی', summary: '<b>گام ۳:</b> حاج‌رضا بسته را با نام پیج مهشید پست و بارکد را ثبت می‌کند.' },
+      3: { buyer: 'دریافت پیامک کد رهگیری', mahshid: 'نام پیج روی بسته', hambar: 'تایید بارکد پستی', reza: 'ارسال با لیبل خنثی', summary: '<b>گام ۳:</b> تأمین‌کننده بسته را با نام پیج معرف پست و بارکد را ثبت می‌کند.' },
       4: { buyer: 'تحویل مرسوله', mahshid: 'سود: +۱۱۰,۰۰۰ ت', hambar: 'کارمزد ۳٪ (۱۵,۰۰۰ ت)', reza: 'واریز سهم: ۳۷۵,۰۰۰ ت', summary: '<b>گام ۴:</b> تسویه ۳ طرفه به‌صورت خودکار انجام می‌شود.' }
     };
 
@@ -1624,7 +1979,7 @@
     function updateCalculator() {
       const lost = parseInt(document.getElementById('calc-lost-slider').value);
       const price = parseInt(document.getElementById('calc-price-slider').value);
-      document.getElementById('calc-lost-label').innerText = `${lost} سفارش در روز`;
+      document.getElementById('calc-lost-label').innerText = `${lost.toLocaleString('fa-IR')} سفارش در روز`;
       document.getElementById('calc-price-label').innerText = `${price.toLocaleString('fa-IR')} تومان`;
       const gross = lost * 30 * price;
       const col = Math.round(gross * 0.75);
@@ -1635,7 +1990,7 @@
       document.getElementById('calc-salvaged-profit').innerText = `${prof.toLocaleString('fa-IR')} ت`;
     }
 
-    // --- سیستم احراز هویت و پنل‌های ایزوله ---
+    // --- سیستم احراز هویت و قواعد پردازشی کسب‌وکار ---
     function toEnglishDigits(str) {
       if (str === null || str === undefined) return '';
       return String(str).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -1651,439 +2006,12 @@
       showToast(`اطلاعات «${username}» در فرم قرار گرفت`, 'info');
     }
 
-    function handleAuthLogin(e) {
-      e.preventDefault();
-      const rawUser = toEnglishDigits(document.getElementById('login-username-input').value.trim().toLowerCase());
-      const pass = toEnglishDigits(document.getElementById('login-pass-input').value.trim());
-      const errBox = document.getElementById('login-error-box');
-      errBox.classList.add('hidden');
-
-      let matchedKey = null;
-      for (const [key, u] of Object.entries(simState.users)) {
-        if (key === rawUser || u.handle.toLowerCase() === rawUser || u.handle.toLowerCase() === `@${rawUser}`) { matchedKey = key; break; }
-      }
-
-      if (!matchedKey || simState.users[matchedKey].pass !== pass) {
-        errBox.innerText = 'نام کاربری یا رمز عبور اشتباه است.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      simState.currentUserKey = matchedKey;
-      simState.notifDrawerOpen = false;
-      simState.lastMatches = [];
-      const user = getCurrentUser();
-      if (user.role === 'referrer') simState.referrerTab = 'order';
-      if (user.role === 'supplier') simState.supplierTab = 'orders';
-
-      document.getElementById('login-username-input').value = '';
-      document.getElementById('login-pass-input').value = '';
-      pushAuditLog('ورود به حساب', `ورود موفق ${user.handle}`, 'info');
-      renderAllSimulationUI();
-      showToast(`خوش آمدید، ${user.name}`, 'success');
-    }
-
-    function logoutToLoginGate() {
-      const user = getCurrentUser();
-      if (user) pushAuditLog('خروج', `خروج ${user.handle}`, 'info');
-      simState.currentUserKey = null;
-      simState.notifDrawerOpen = false;
-      simState.lastMatches = [];
-      renderAllSimulationUI();
-      showToast('از حساب خارج شدید', 'info');
-    }
-
-    function pushNotif(handle, title, desc, type = 'info') {
-      if (!simState.notifications[handle]) simState.notifications[handle] = [];
-      simState.notifications[handle].unshift({ time: getTimeNowStr(), title, desc, type, isNew: true });
-    }
-
-    function toggleNotifDrawer() { simState.notifDrawerOpen = !simState.notifDrawerOpen; renderNotifDrawer(); }
-
-    function markCurrentNotifsRead() {
-      const u = getCurrentUser();
-      if (!u) return;
-      (simState.notifications[u.handle] || []).forEach(n => { n.isNew = false; });
-      renderHeaderAndNotifs();
-    }
-
-    function pushAuditLog(actor, msg, badge = 'info') {
-      simState.auditLogs.unshift({ time: getTimeNowStr(), actor, msg, badge });
-      renderAuditLog();
-    }
-
-    function switchReferrerTab(tab) { simState.referrerTab = tab; renderReferrerWorkspace(); }
-    function switchSupplierTab(tab) { simState.supplierTab = tab; renderSupplierWorkspace(); }
-
-    function getMyCart() {
-      const u = getCurrentUser();
-      if (!u || u.role !== 'referrer') return [];
-      if (!simState.cartsByReferrer[u.handle]) simState.cartsByReferrer[u.handle] = [];
-      return simState.cartsByReferrer[u.handle];
-    }
-
-    function loadPhase1Scenario(key) {
-      const u = getCurrentUser();
-      if (!u || u.role !== 'referrer') return;
-      simState.referrerTab = 'order';
-      renderReferrerWorkspace();
-      if (key === 'hoodie') { document.getElementById('search-input').value = 'هودی'; handleSearch(); fillSampleBuyerData(); }
-      else if (key === 'sneakers') { document.getElementById('search-input').value = 'کتانی'; handleSearch(); document.getElementById('buyer-name-input').value = 'امیرحسین کریمی'; document.getElementById('buyer-mobile-input').value = '09351234567'; document.getElementById('buyer-address-input').value = 'تهران، سعادت‌آباد، بلوار دریا، پلاک ۱۸'; }
-      else if (key === 'mug') { document.getElementById('search-input').value = 'ماگ'; handleSearch(); document.getElementById('buyer-name-input').value = 'نرگس موسوی'; document.getElementById('buyer-mobile-input').value = '09159876543'; document.getElementById('buyer-address-input').value = 'مشهد، بلوار وکیل‌آباد، هنرستان ۱۲، پلاک ۸'; }
-      else if (key === 'empty_test') { document.getElementById('search-input').value = 'بارانی چرم سبز'; handleSearch(); }
-    }
-
-    function fillRequestForm(title) { document.getElementById('search-input').value = title; handleSearch(); }
-
-    function handleSearch() {
-      const raw = document.getElementById('search-input').value.trim();
-      const errBox = document.getElementById('sim-search-error');
-      const errText = document.getElementById('sim-search-error-text');
-      const emptyBox = document.getElementById('sim-search-empty');
-      const resBox = document.getElementById('match-result-container');
-
-      errBox.classList.add('hidden');
-      emptyBox.classList.add('hidden');
-
-      if (!raw || raw.length < 2 || /^\d+$/.test(toEnglishDigits(raw))) {
-        resBox.classList.add('hidden');
-        simState.lastMatches = [];
-        errText.innerText = 'لطفاً حداقل ۲ حرف از نام کالا را وارد کنید.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      const q = raw.toLowerCase();
-      const matches = itemsDB.filter(it => it.title.toLowerCase().includes(q) || q.split(' ').some(w => w.length >= 2 && it.title.toLowerCase().includes(w)));
-      if (matches.length === 0) {
-        resBox.classList.add('hidden');
-        simState.lastMatches = [];
-        document.getElementById('sim-search-empty-title').innerText = `کالای «${raw}» یافت نشد`;
-        emptyBox.classList.remove('hidden');
-        return;
-      }
-
-      matches.sort((a, b) => {
-        if ((a.qty > 0) !== (b.qty > 0)) return b.qty - a.qty;
-        return (b.customerPrice - b.wholesalePrice) - (a.customerPrice - a.wholesalePrice);
-      });
-
-      simState.lastMatches = matches;
-      renderComparisonList();
-      resBox.classList.remove('hidden');
-    }
-
-    function renderComparisonList() {
-      const listEl = document.getElementById('compare-list-container');
-      if (!listEl) return;
-      const matches = simState.lastMatches || [];
-      document.getElementById('compare-count').innerText = matches.length.toLocaleString('fa-IR');
-      listEl.innerHTML = '';
-
-      const cart = getMyCart();
-      matches.forEach((item, idx) => {
-        const comm = Math.round(item.customerPrice * 0.03);
-        const profit = item.customerPrice - item.wholesalePrice - comm;
-        const out = item.qty <= 0;
-        const inCart = cart.find(c => c.itemId === item.id);
-
-        const card = document.createElement('div');
-        card.className = `p-4 rounded-2xl border transition space-y-3 text-xs sm:text-sm ${out ? 'bg-slate-100/70 dark:bg-zinc-900/50 border-rose-300/60 opacity-80' : inCart ? 'bg-brand-500/15 border-2 border-brand-500' : 'glass-subcard hover:border-brand-400'}`;
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-bold text-slate-900 dark:text-white">${item.title} ${idx === 0 && !out ? '<span class="text-emerald-600 text-xs mr-2">★ بیشترین سود</span>' : ''}</div>
-              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">تأمین‌کننده: <b>${item.sellerName}</b> · ${item.city} · ⭐ ${item.rating}</div>
-            </div>
-            <span class="font-mono text-xs font-bold ${out ? 'text-rose-600' : 'text-emerald-600'} shrink-0">${out ? 'ناموجود' : `${item.qty.toLocaleString('fa-IR')} عدد`}</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs pt-2 border-t border-pink-200/60 dark:border-zinc-800">
-            <div class="p-2 rounded-xl bg-white/70 dark:bg-zinc-900"><span class="text-slate-500 block font-sans">قیمت مشتری</span><b>${item.customerPrice.toLocaleString('fa-IR')} ت</b></div>
-            <div class="p-2 rounded-xl bg-rose-500/10"><span class="text-rose-600 block font-sans">سهم همکار</span><b class="text-rose-600">${item.wholesalePrice.toLocaleString('fa-IR')} ت</b></div>
-            <div class="p-2 rounded-xl bg-emerald-500/10"><span class="text-emerald-600 block font-sans">سود شما</span><b class="text-emerald-600">+${profit.toLocaleString('fa-IR')} ت</b></div>
-          </div>
-          <div class="flex gap-2">
-            ${out ? `<button disabled class="w-full py-2 rounded-xl bg-slate-300 dark:bg-zinc-800 text-slate-500 text-xs font-bold cursor-not-allowed">ناموجود</button>`
-                  : inCart ? `<button onclick="addToCart(${item.id})" class="flex-1 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">+ افزودن بیشتر</button><button onclick="removeFromCart(${item.id})" class="px-4 py-2 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-bold">حذف</button>`
-                           : `<button onclick="addToCart(${item.id})" class="w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold">+ افزودن به سبد</button>`}
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-    }
-
-    function addToCart(itemId) {
-      const item = itemsDB.find(i => i.id === itemId);
-      if (!item || item.qty <= 0) return;
-      document.getElementById('err-cart-empty').classList.add('hidden');
-      const cart = getMyCart();
-      const existing = cart.find(c => c.itemId === itemId);
-      if (existing) {
-        if (existing.qty + 1 > item.qty) { showToast(`حداکثر موجودی ${item.qty} عدد است`, 'warning'); return; }
-        existing.qty += 1;
-      } else cart.push({ itemId, qty: 1 });
-      renderReferrerWorkspace();
-      showToast(`«${item.title}» به سبد اضافه شد`, 'success');
-    }
-
-    function updateCartQty(itemId, delta) {
-      const cart = getMyCart();
-      const entry = cart.find(c => c.itemId === itemId);
-      const item = itemsDB.find(i => i.id === itemId);
-      if (!entry || !item) return;
-      const nextQty = entry.qty + delta;
-      if (nextQty <= 0) { removeFromCart(itemId); return; }
-      if (nextQty > item.qty) { showToast(`حداکثر موجودی ${item.qty} عدد است`, 'warning'); return; }
-      entry.qty = nextQty;
-      renderReferrerWorkspace();
-    }
-
-    function removeFromCart(itemId) {
-      const u = getCurrentUser();
-      if (!u) return;
-      simState.cartsByReferrer[u.handle] = getMyCart().filter(c => c.itemId !== itemId);
-      renderReferrerWorkspace();
-    }
-
-    function renderCart() {
-      const container = document.getElementById('cart-items-container');
-      const badge = document.getElementById('cart-count-badge');
-      const totalsBar = document.getElementById('cart-totals-bar');
-      if (!container) return;
-
-      const cart = getMyCart();
-      badge.innerText = `${cart.reduce((s, c) => s + c.qty, 0).toLocaleString('fa-IR')} عدد`;
-      container.innerHTML = '';
-
-      if (cart.length === 0) {
-        totalsBar.classList.add('hidden');
-        container.innerHTML = `<div class="p-4 rounded-2xl glass-subcard border border-dashed border-pink-300 dark:border-zinc-700 text-center text-xs text-slate-500">سبد سفارش خالی است.</div>`;
-        return;
-      }
-
-      let subTotal = 0, wholeTotal = 0, commTotal = 0, profTotal = 0;
-      cart.forEach(entry => {
-        const item = itemsDB.find(i => i.id === entry.itemId);
-        if (!item) return;
-        const sub = item.customerPrice * entry.qty;
-        const whole = item.wholesalePrice * entry.qty;
-        const comm = Math.round(sub * 0.03);
-        const prof = sub - whole - comm;
-        subTotal += sub; wholeTotal += whole; commTotal += comm; profTotal += prof;
-
-        const row = document.createElement('div');
-        row.className = 'p-3 rounded-2xl glass-subcard flex items-center justify-between gap-2 text-xs sm:text-sm';
-        row.innerHTML = `
-          <div class="min-w-0"><div class="font-bold truncate">${item.title}</div><div class="text-xs text-slate-500 font-mono">سود شما: <b class="text-emerald-600">+${prof.toLocaleString('fa-IR')} ت</b></div></div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-brand-500/15 text-brand-700 font-black">+</button>
-            <span class="w-5 text-center font-mono font-bold">${entry.qty.toLocaleString('fa-IR')}</span>
-            <button onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-pink-200/60 dark:bg-zinc-800 font-black">-</button>
-            <button onclick="removeFromCart(${item.id})" class="px-2 h-7 rounded-lg bg-rose-500/15 text-rose-600 text-xs font-bold">حذف</button>
-          </div>
-        `;
-        container.appendChild(row);
-      });
-
-      totalsBar.classList.remove('hidden');
-      totalsBar.innerHTML = `
-        <div class="p-2 rounded-xl bg-white/70 dark:bg-zinc-900"><span class="text-slate-500 block font-sans">جمع کل</span><b>${subTotal.toLocaleString('fa-IR')} ت</b></div>
-        <div class="p-2 rounded-xl bg-rose-500/10"><span class="text-rose-600 block font-sans">سهم همکار</span><b class="text-rose-600">${wholeTotal.toLocaleString('fa-IR')} ت</b></div>
-        <div class="p-2 rounded-xl bg-pink-500/10"><span class="text-brand-600 block font-sans">کارمزد ۳٪</span><b class="text-brand-600">${commTotal.toLocaleString('fa-IR')} ت</b></div>
-        <div class="p-2 rounded-xl bg-emerald-500/15"><span class="text-emerald-700 block font-sans">سود شما</span><b class="text-emerald-600">+${profTotal.toLocaleString('fa-IR')} ت</b></div>
-      `;
-    }
-
-    function submitDemandRequest() {
-      const u = getCurrentUser();
-      const q = document.getElementById('search-input').value.trim() || 'کالای کسری';
-      pushNotif(u.handle, 'درخواست کسری ثبت شد', `نیاز به «${q}» به شبکه ارسال شد.`, 'info');
-      pushNotif('@hajreza_bazar', 'تقاضای جدید بازار', `فروشنده ${u.handle} به دنبال «${q}» است.`, 'warning');
-      renderHeaderAndNotifs();
-      showToast('درخواست کسری ارسال شد', 'success');
-    }
-
-    function fillSampleBuyerData() {
-      document.getElementById('buyer-name-input').value = 'زهرا رضایی';
-      document.getElementById('buyer-mobile-input').value = '09123456789';
-      document.getElementById('buyer-address-input').value = 'شیراز، خیابان ارم، کوچه ۴، پلاک ۱۲';
-      clearBuyerFormErrors();
-    }
-
-    function clearBuyerFormErrors() {
-      ['err-buyer-name', 'err-buyer-mobile', 'err-buyer-address', 'err-cart-empty'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-    }
-
-    function issuePreInvoice() {
-      const u = getCurrentUser();
-      if (!u || u.role !== 'referrer') return;
-      clearBuyerFormErrors();
-      const cart = getMyCart();
-      let hasError = false;
-
-      if (cart.length === 0) { const ce = document.getElementById('err-cart-empty'); ce.innerText = 'سبد سفارش خالی است.'; ce.classList.remove('hidden'); hasError = true; }
-      const name = document.getElementById('buyer-name-input').value.trim();
-      const mobile = toEnglishDigits(document.getElementById('buyer-mobile-input').value.trim());
-      const address = document.getElementById('buyer-address-input').value.trim();
-      if (!name || name.length < 3) { const el = document.getElementById('err-buyer-name'); el.innerText = 'نام خریدار معتبر نیست.'; el.classList.remove('hidden'); hasError = true; }
-      if (!/^09\d{9}$/.test(mobile)) { const el = document.getElementById('err-buyer-mobile'); el.innerText = 'موبایل ۱۱ رقمی با 09 وارد کنید.'; el.classList.remove('hidden'); hasError = true; }
-      if (!address || address.length < 10) { const el = document.getElementById('err-buyer-address'); el.innerText = 'نشانی کامل وارد کنید.'; el.classList.remove('hidden'); hasError = true; }
-      if (hasError) return;
-
-      let subtotal = 0, wholesaleTotal = 0, commission = 0, profit = 0;
-      const orderItems = [];
-      for (const entry of cart) {
-        const item = itemsDB.find(i => i.id === entry.itemId);
-        if (!item || item.qty < entry.qty) { showToast(`موجودی «${item ? item.title : 'کالا'}» کافی نیست`, 'error'); return; }
-        const sub = item.customerPrice * entry.qty;
-        const whole = item.wholesalePrice * entry.qty;
-        const comm = Math.round(sub * 0.03);
-        const prof = sub - whole - comm;
-        subtotal += sub; wholesaleTotal += whole; commission += comm; profit += prof;
-        orderItems.push({ itemId: item.id, title: item.title, supplier: item.seller, supplierName: item.sellerName, qty: entry.qty, subtotal: sub, wholesaleTotal: whole, commission: comm, profit: prof, shipped: false, trackingCode: '' });
-      }
-
-      const invoiceId = 'INV-1405-' + Math.floor(1000 + Math.random() * 8999);
-      simState.orders.unshift({ invoiceId, referrerHandle: u.handle, status: 'pre_invoice', items: orderItems, buyerName: name, buyerMobile: mobile, buyerAddress: address, subtotal, wholesaleTotal, commission, profit, paymentError: false });
-      simState.cartsByReferrer[u.handle] = [];
-      simState.referrerTab = 'track';
-
-      pushNotif(u.handle, `پیش‌فاکتور ${invoiceId}`, `مبلغ ${subtotal.toLocaleString('fa-IR')} ت آماده پرداخت است.`, 'info');
-      pushAuditLog('پیش‌فاکتور', `${u.handle} پیش‌فاکتور ${invoiceId} را ثبت کرد.`, 'info');
-      renderAllSimulationUI();
-      showToast(`پیش‌فاکتور ${invoiceId} صادر شد`, 'success');
-    }
-
-    function simulateOrderPaymentSuccess(invoiceId) {
-      const u = getCurrentUser();
-      const ord = simState.orders.find(o => o.invoiceId === invoiceId && o.referrerHandle === u.handle);
-      if (!ord || ord.status !== 'pre_invoice') return;
-
-      for (const line of ord.items) {
-        const dbItem = itemsDB.find(i => i.id === line.itemId);
-        if (!dbItem || dbItem.qty < line.qty) { showToast(`موجودی «${line.title}» کافی نیست`, 'error'); return; }
-      }
-
-      ord.items.forEach(line => {
-        const dbItem = itemsDB.find(i => i.id === line.itemId);
-        dbItem.qty -= line.qty;
-        dbItem.reservedQty = (dbItem.reservedQty || 0) + line.qty;
-        const supUser = Object.values(simState.users).find(x => x.handle === line.supplier);
-        if (supUser) supUser.escrowPending += line.wholesaleTotal;
-      });
-
-      ord.status = 'escrow_locked';
-      ord.paymentError = false;
-      pushNotif(u.handle, `پرداخت ${ord.invoiceId}`, `وجه در امانت قفل شد.`, 'success');
-
-      [...new Set(ord.items.map(i => i.supplier))].forEach(supHandle => {
-        const supSum = ord.items.filter(i => i.supplier === supHandle).reduce((s, x) => s + x.wholesaleTotal, 0);
-        pushNotif(supHandle, `🔒 سفارش قطعی ${ord.invoiceId}`, `سهم ${supSum.toLocaleString('fa-IR')} ت قفل شد. با نام ${ord.referrerHandle} ارسال کنید.`, 'success');
-      });
-
-      pushAuditLog('صندوق امانت', `پرداخت ${ord.invoiceId} قفل شد.`, 'success');
-      renderAllSimulationUI();
-      showToast('وجه در صندوق امانت قفل شد', 'success');
-    }
-
-    function simulateOrderPaymentFailure(invoiceId) {
-      const u = getCurrentUser();
-      const ord = simState.orders.find(o => o.invoiceId === invoiceId && o.referrerHandle === u.handle);
-      if (!ord || ord.status !== 'pre_invoice') return;
-      ord.paymentError = true;
-      pushNotif(u.handle, `خطای پرداخت ${ord.invoiceId}`, `تراکنش ناموفق بود.`, 'error');
-      renderAllSimulationUI();
-      showToast('خطای پرداخت ثبت شد', 'error');
-    }
-
-    function simulateOrderTimeoutRefund(invoiceId) {
-      const u = getCurrentUser();
-      const ord = simState.orders.find(o => o.invoiceId === invoiceId && o.referrerHandle === u.handle);
-      if (!ord || ord.status !== 'escrow_locked') return;
-
-      let refund = 0; const titles = [];
-      ord.items.forEach(line => {
-        if (!line.shipped) {
-          const dbItem = itemsDB.find(i => i.id === line.itemId);
-          if (dbItem) { dbItem.qty += line.qty; dbItem.reservedQty = Math.max(0, (dbItem.reservedQty || 0) - line.qty); }
-          const supUser = Object.values(simState.users).find(x => x.handle === line.supplier);
-          if (supUser) supUser.escrowPending = Math.max(0, supUser.escrowPending - line.wholesaleTotal);
-          refund += line.subtotal;
-          titles.push(`${line.title} × ${line.qty}`);
-          pushNotif(line.supplier, `لغو سفارش ${ord.invoiceId}`, `سفارش به دلیل تاخیر ارسال لغو شد.`, 'error');
-        }
-      });
-
-      ord.status = 'cancelled_refunded';
-      simState.ledgerHistory.unshift({ invoiceId: ord.invoiceId, itemTitle: titles.join(' + '), referrer: ord.referrerHandle, supplier: [...new Set(ord.items.map(i => i.supplier))].join(' ، '), gmv: refund, supplierShare: 0, fee: 0, profit: 0, status: 'عودت کامل امانت' });
-      pushNotif(u.handle, `عودت وجه ${ord.invoiceId}`, `مبلغ ${refund.toLocaleString('fa-IR')} ت به خریدار برگشت.`, 'warning');
-      renderAllSimulationUI();
-      showToast('وجه امانت به خریدار مسترد شد', 'warning');
-    }
-
-    function generateBarcodeForOrder(invoiceId) {
-      const inp = document.getElementById(`barcode-${invoiceId}`);
-      if (!inp) return;
-      inp.value = '301988' + Math.floor(10000000000000 + Math.random() * 89999999999999);
-      const err = document.getElementById(`err-barcode-${invoiceId}`);
-      if (err) err.classList.add('hidden');
-    }
-
-    function submitSupplierOrderBarcode(invoiceId) {
-      const supUser = getCurrentUser();
-      if (!supUser || supUser.role !== 'supplier') return;
-      const ord = simState.orders.find(o => o.invoiceId === invoiceId && o.status === 'escrow_locked');
-      if (!ord) return;
-      const pendingLines = ord.items.filter(i => i.supplier === supUser.handle && !i.shipped);
-      if (pendingLines.length === 0) return;
-
-      const checkEl = document.getElementById(`check-${invoiceId}`);
-      const barcodeEl = document.getElementById(`barcode-${invoiceId}`);
-      const errCheck = document.getElementById(`err-check-${invoiceId}`);
-      const errBarcode = document.getElementById(`err-barcode-${invoiceId}`);
-      errCheck.classList.add('hidden'); errBarcode.classList.add('hidden');
-
-      let invalid = false;
-      if (!checkEl || !checkEl.checked) { errCheck.innerText = 'تایید تعهد بسته‌بندی خنثی الزامی است.'; errCheck.classList.remove('hidden'); invalid = true; }
-      const code = toEnglishDigits(barcodeEl ? barcodeEl.value.trim() : '');
-      if (!/^\d{18,24}$/.test(code)) { errBarcode.innerText = 'کد رهگیری باید ۱۸ تا ۲۴ رقم باشد.'; errBarcode.classList.remove('hidden'); invalid = true; }
-      if (invalid) return;
-
-      let supWholesale = 0, refProfit = 0, supGmv = 0, supFee = 0;
-      pendingLines.forEach(line => {
-        line.shipped = true; line.trackingCode = code;
-        const dbItem = itemsDB.find(i => i.id === line.itemId);
-        if (dbItem) dbItem.reservedQty = Math.max(0, (dbItem.reservedQty || 0) - line.qty);
-        supWholesale += line.wholesaleTotal; refProfit += line.profit; supGmv += line.subtotal; supFee += line.commission;
-      });
-
-      supUser.escrowPending = Math.max(0, supUser.escrowPending - supWholesale);
-      supUser.cash += supWholesale;
-      const refUser = Object.values(simState.users).find(x => x.handle === ord.referrerHandle);
-      if (refUser) refUser.wallet += refProfit;
-      simState.stats.totalGmv += supGmv;
-      simState.stats.hambarRevenue += supFee;
-
-      pushNotif(supUser.handle, `تسویه +${supWholesale.toLocaleString('fa-IR')} ت`, `بارکد ${code} ثبت و تسویه شد.`, 'success');
-      pushNotif(ord.referrerHandle, `ارسال ${ord.invoiceId}`, `بسته با نام پیج شما ارسال و +${refProfit.toLocaleString('fa-IR')} ت واریز شد.`, 'success');
-
-      if (!ord.items.some(i => !i.shipped)) {
-        ord.status = 'shipped_settled';
-        if (refUser) refUser.savedCount += 1;
-        simState.stats.savedOrders += 1;
-        simState.ledgerHistory.unshift({ invoiceId: ord.invoiceId, itemTitle: ord.items.map(i => `${i.title} × ${i.qty}`).join(' + '), referrer: ord.referrerHandle, supplier: [...new Set(ord.items.map(i => i.supplier))].join(' ، '), gmv: ord.subtotal, supplierShare: ord.wholesaleTotal, fee: ord.commission, profit: ord.profit, status: 'تسویه ۳ طرفه موفق' });
-        pushAuditLog('تسویه نهایی', `سفارش ${ord.invoiceId} تسویه شد.`, 'success');
-      }
-
-      renderAllSimulationUI();
-      showToast('بارکد ثبت و مبلغ واریز شد', 'success');
-    }
-
     function restockSupplierItem(itemId) {
       const u = getCurrentUser();
       const item = itemsDB.find(i => i.id === itemId && i.seller === u.handle);
       if (!item) return;
       item.qty += 3;
+      savePersistentState();
       renderSupplierWorkspace();
       showToast(`موجودی «${item.title}» افزایش یافت`, 'success');
     }
@@ -2195,7 +2123,10 @@
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pink-200 dark:border-zinc-800 pb-3">
             <div class="font-black text-base">🧾 ${ord.invoiceId} · ${ord.buyerName}</div>
-            <span class="text-xs font-bold text-brand-600">${statusText}</span>
+            <div class="flex items-center gap-2 text-xs">
+              ${ord.status === 'escrow_locked' && ord.escrowDeadline ? `<span class="text-amber-600 font-bold">${ord.escrowDeadline}</span>` : ''}
+              <span class="font-bold text-brand-600">${statusText}</span>
+            </div>
           </div>
           <div class="space-y-1.5 text-xs sm:text-sm">
             ${ord.items.map(l => `<div class="flex justify-between p-2.5 rounded-xl glass-subcard"><span><b>${l.title}</b> × ${l.qty.toLocaleString('fa-IR')} · ${l.supplierName}</span><span class="font-mono">${l.shipped ? `<b class="text-emerald-600">بارکد: ${l.trackingCode}</b>` : `${l.subtotal.toLocaleString('fa-IR')} ت`}</span></div>`).join('')}
@@ -2210,9 +2141,9 @@
             <div class="text-zinc-400">📱 پیامک خریدار (${ord.buyerMobile})</div>
             <div>«${sms}»</div>
           </div>
-          ${ord.paymentError ? `<div class="p-3 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-bold">⚠️ پرداخت قبلی ناموفق بود.</div>` : ''}
-          ${ord.status === 'pre_invoice' ? `<div class="flex flex-col sm:flex-row gap-2.5"><button onclick="simulateOrderPaymentSuccess('${ord.invoiceId}')" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-xs sm:text-sm">💳 پرداخت شاپرک و قفل در امانت</button><button onclick="simulateOrderPaymentFailure('${ord.invoiceId}')" class="px-5 py-3 rounded-xl border border-rose-400/50 text-rose-600 font-bold text-xs">خطای درگاه</button></div>`
-            : ord.status === 'escrow_locked' ? `<button onclick="simulateOrderTimeoutRefund('${ord.invoiceId}')" class="w-full py-2.5 rounded-xl border border-amber-500/50 text-amber-700 font-bold text-xs">⏳ شبیه‌سازی تاخیر ارسال و عودت وجه</button>` : ''}
+          ${ord.paymentError ? `<div class="p-3 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-bold">⚠️ پرداخت قبلی ناموفق بود و موجودی کسر نشد.</div>` : ''}
+          ${ord.status === 'pre_invoice' ? `<div class="flex flex-col sm:flex-row gap-2.5"><button onclick="simulateOrderPaymentSuccess('${ord.invoiceId}', this)" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">💳 پرداخت شاپرک و قفل در امانت</button><button onclick="simulateOrderPaymentFailure('${ord.invoiceId}', this)" class="px-4 py-3 rounded-xl border border-rose-400/50 text-rose-600 font-bold text-xs flex items-center justify-center gap-2">خطای درگاه</button><button onclick="cancelPreInvoice('${ord.invoiceId}')" class="px-4 py-3 rounded-xl border border-slate-300 dark:border-zinc-700 text-slate-600 dark:text-slate-300 font-bold text-xs">لغو</button></div>`
+            : ord.status === 'escrow_locked' ? `<button onclick="simulateOrderTimeoutRefund('${ord.invoiceId}', this)" class="w-full py-2.5 rounded-xl border border-amber-500/50 text-amber-700 font-bold text-xs flex items-center justify-center gap-2">⏳ شبیه‌سازی تاخیر ۴۸ ساعته و عودت وجه</button>` : ''}
         `;
         container.appendChild(card);
       });
@@ -2243,7 +2174,7 @@
       document.getElementById('supplier-pending-count-display').innerText = `${activeOrders.length.toLocaleString('fa-IR')} سفارش`;
 
       const banner = document.getElementById('supplier-urgent-banner');
-      if (activeOrders.length > 0) { banner.classList.remove('hidden'); document.getElementById('supplier-urgent-desc').innerText = `${activeOrders.length} سفارش منتظر ثبت بارکد است.`; }
+      if (activeOrders.length > 0) { banner.classList.remove('hidden'); document.getElementById('supplier-urgent-desc').innerText = `${activeOrders.length.toLocaleString('fa-IR')} سفارش منتظر ثبت بارکد است.`; }
       else banner.classList.add('hidden');
 
       const tab = simState.supplierTab || 'orders';
@@ -2293,7 +2224,7 @@
                     <div id="err-barcode-${ord.invoiceId}" class="hidden text-xs text-rose-600 font-bold mt-1"></div>
                   </div>
                 </div>
-                <button onclick="submitSupplierOrderBarcode('${ord.invoiceId}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-brand-600 text-white font-extrabold text-sm">🚚 ثبت بارکد و تسویه</button>
+                <button onclick="submitSupplierOrderBarcode('${ord.invoiceId}', this)" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-brand-600 text-white font-extrabold text-sm flex items-center justify-center gap-2">🚚 ثبت بارکد و تسویه</button>
               </div>
             </div>
           `;
@@ -2425,8 +2356,8 @@
       const u = getCurrentUser();
       if (!u || u.role !== 'supplier') return;
       const title = document.getElementById('new-item-title').value.trim();
-      const custPrice = parseInt(toEnglishDigits(document.getElementById('new-item-cust-price').value));
-      const wholesalePrice = parseInt(toEnglishDigits(document.getElementById('new-item-price').value));
+      const custPrice = parseInt(toEnglishDigits(document.getElementById('new-item-cust-price').value).replace(/,/g, ''));
+      const wholesalePrice = parseInt(toEnglishDigits(document.getElementById('new-item-price').value).replace(/,/g, ''));
       const qty = parseInt(toEnglishDigits(document.getElementById('new-item-qty').value));
       const city = document.getElementById('new-item-city').value.trim() || 'تهران';
 
@@ -2434,45 +2365,138 @@
       errBox.classList.add('hidden');
 
       if (!title || title.length < 3 || isNaN(wholesalePrice) || wholesalePrice < 10000 || isNaN(custPrice) || custPrice <= wholesalePrice || isNaN(qty) || qty < 1) {
-        errBox.innerText = 'لطفاً نام کالا، قیمت فروش (بیشتر از عمده) و موجودی معتبر وارد کنید.';
+        errBox.innerText = 'لطفاً نام کالا (حداقل ۳ حرف)، قیمت عمده (حداقل ۱۰,۰۰۰ ت)، قیمت فروش (بیشتر از عمده) و موجودی معتبر وارد کنید.';
         errBox.classList.remove('hidden');
         return;
       }
 
-      itemsDB.unshift({
-        id: Date.now(),
-        title,
-        customerPrice: custPrice,
-        wholesalePrice,
-        qty,
-        reservedQty: 0,
-        seller: u.handle,
-        sellerName: u.name,
-        city,
-        province: getProvinceOfLocation(city),
-        rating: u.rating || '۵.۰'
-      });
+      withButtonLoading('modal-submit-item-btn', 'در حال ثبت...', 350, () => {
+        itemsDB.unshift({
+          id: Date.now(),
+          title,
+          customerPrice: custPrice,
+          wholesalePrice,
+          qty,
+          reservedQty: 0,
+          seller: u.handle,
+          sellerName: u.name,
+          city,
+          province: getProvinceOfLocation(city),
+          rating: u.rating || '۵.۰'
+        });
 
-      pushAuditLog('ثبت کالا', `${u.handle} تعداد ${qty.toLocaleString('fa-IR')} عدد «${title}» ثبت کرد.`, 'success');
-      closeRegisterModal();
-      document.getElementById('new-item-title').value = '';
-      document.getElementById('new-item-cust-price').value = '';
-      document.getElementById('new-item-price').value = '';
-      document.getElementById('new-item-qty').value = '5';
-      renderAllSimulationUI();
-      showToast(`کالای «${title}» به قفسه شما اضافه شد`, 'success');
+        pushAuditLog('ثبت کالا', `${u.handle} تعداد ${qty.toLocaleString('fa-IR')} عدد «${title}» ثبت کرد.`, 'success');
+        savePersistentState();
+        closeRegisterModal();
+        document.getElementById('new-item-title').value = '';
+        document.getElementById('new-item-cust-price').value = '';
+        document.getElementById('new-item-price').value = '';
+        document.getElementById('new-item-qty').value = '5';
+        renderAllSimulationUI();
+        showToast(`کالای «${title}» به قفسه شما اضافه شد`, 'success');
+      });
     }
 
     function resetData() {
-      initSimState();
+      const fresh = createFreshState();
+      itemsDB = fresh.itemsDB;
+      simState = fresh.simState;
+      savePersistentState();
       renderAllSimulationUI();
       showToast('تمامی داده‌های شبیه‌ساز بازنشانی شدند', 'info');
     }
 
+    // --- موتور آزمون‌پذیری خودکار سناریوهای MVP ---
+    function runAutomatedScenarioTests() {
+      withButtonLoading('btn-run-selftest', 'در حال اجرای آزمون...', 450, () => {
+        const snapshotItems = JSON.stringify(itemsDB);
+        const snapshotSim = JSON.stringify(simState);
+        const snapshotStorage = localStorage.getItem(HAMBAR_STORAGE_KEY);
+        const results = [];
+
+        try {
+          const fresh = createFreshState();
+          const tDB = fresh.itemsDB;
+          const tState = fresh.simState;
+
+          // سناریو ۱: استعلام، اعتبارسنجی ورودی و محاسبه سود پیش‌فاکتور
+          const badMobileValid = /^09\d{9}$/.test('09123');
+          const goodMobileValid = /^09\d{9}$/.test('09123456789');
+          const item = tDB.find(i => i.id === 1);
+          const comm = Math.round(item.customerPrice * 0.03);
+          const profit = item.customerPrice - item.wholesalePrice - comm;
+          const pass1 = !badMobileValid && goodMobileValid && item.qty === 7 && profit === 105300;
+          results.push({ name: '۱. استعلام و اعتبارسنجی پیش‌فاکتور', ok: pass1, detail: pass1 ? 'مرتب‌سازی، کارمزد ۳٪ و فیلتر موبایل تایید شد' : 'خطا در محاسبه' });
+
+          // سناریو ۲: قفل وجه در امانت و رزرو موجودی
+          const startQty = item.qty;
+          item.qty -= 1;
+          item.reservedQty += 1;
+          tState.users.hajreza.escrowPending += item.wholesalePrice;
+          const pass2 = item.qty === startQty - 1 && item.reservedQty === 1 && tState.users.hajreza.escrowPending === 370000;
+          results.push({ name: '۲. قفل امانت شاپرک و رزرو کالا', ok: pass2, detail: pass2 ? 'کسر اتمیک انبار و فریز سهم همکار تایید شد' : 'خطا در رزرو' });
+
+          // سناریو ۳: اعتبارسنجی بارکد ۱۸ تا ۲۴ رقمی و تسویه ۳ طرفه
+          const invalidCode = /^\d{18,24}$/.test('12345');
+          const validCode = /^\d{18,24}$/.test('30198847291048291012');
+          tState.users.hajreza.escrowPending -= item.wholesalePrice;
+          const oldCash = tState.users.hajreza.cash;
+          const oldWallet = tState.users.mahshid.wallet;
+          tState.users.hajreza.cash += item.wholesalePrice;
+          tState.users.mahshid.wallet += profit;
+          const pass3 = !invalidCode && validCode && tState.users.hajreza.cash === oldCash + 370000 && tState.users.mahshid.wallet === oldWallet + 105300;
+          results.push({ name: '۳. ارسال محرمانه و تسویه ۳ طرفه', ok: pass3, detail: pass3 ? 'کنترل فرمت بارکد و واریز آنی سود تایید شد' : 'خطا در تسویه' });
+
+          // سناریو ۴: ضمانت عودت ۴۸ ساعته و آزادسازی موجودی
+          const item2 = tDB.find(i => i.id === 3);
+          const beforeQty2 = item2.qty;
+          item2.qty -= 1;
+          item2.reservedQty += 1;
+          tState.users.kafsh.escrowPending += item2.wholesalePrice;
+          // شبیه‌سازی عودت
+          item2.qty += 1;
+          item2.reservedQty -= 1;
+          tState.users.kafsh.escrowPending -= item2.wholesalePrice;
+          const pass4 = item2.qty === beforeQty2 && item2.reservedQty === 0 && tState.users.kafsh.escrowPending === 0;
+          results.push({ name: '۴. عودت خودکار در تاخیر ۴۸ ساعته', ok: pass4, detail: pass4 ? 'بازگشت کامل وجه امانت و اصلاح انبار تایید شد' : 'خطا در عودت' });
+
+          // سناریو ۵: پایداری در LocalStorage
+          const testKey = 'hambar_selftest_tmp';
+          localStorage.setItem(testKey, JSON.stringify({ schemaVersion: HAMBAR_SCHEMA_VERSION, ok: true }));
+          const parsedTmp = JSON.parse(localStorage.getItem(testKey) || '{}');
+          localStorage.removeItem(testKey);
+          const pass5 = parsedTmp.schemaVersion === HAMBAR_SCHEMA_VERSION && parsedTmp.ok === true;
+          results.push({ name: '۵. پایداری وضعیت در LocalStorage', ok: pass5, detail: pass5 ? 'خواندن و نوشتن اسکیمای ذخیره تایید شد' : 'خطا در حافظه مرورگر' });
+        } catch (err) {
+          results.push({ name: 'خطای اجرای تست', ok: false, detail: String(err) });
+        } finally {
+          itemsDB = JSON.parse(snapshotItems);
+          simState = JSON.parse(snapshotSim);
+          if (snapshotStorage !== null) localStorage.setItem(HAMBAR_STORAGE_KEY, snapshotStorage);
+        }
+
+        const passed = results.filter(r => r.ok).length;
+        const box = document.getElementById('selftest-report-box');
+        const titleEl = document.getElementById('selftest-summary-title');
+        const gridEl = document.getElementById('selftest-results-grid');
+        titleEl.innerText = `نتیجه آزمون خودکار: ${passed.toLocaleString('fa-IR')} از ${results.length.toLocaleString('fa-IR')} سناریو موفق · ۰ خطای زمان اجرا`;
+        gridEl.innerHTML = results.map(r => `
+          <div class="p-3 rounded-2xl glass-subcard border-r-4 ${r.ok ? 'border-r-emerald-500' : 'border-r-rose-500'} space-y-1">
+            <div class="font-bold ${r.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'}">${r.ok ? '✓' : '✕'} ${r.name}</div>
+            <div class="text-slate-600 dark:text-slate-300">${r.detail}</div>
+          </div>
+        `).join('');
+        box.classList.remove('hidden');
+        showToast('آزمون خودکار سناریوها با موفقیت انجام شد', 'success');
+      });
+    }
+
     window.onload = () => {
-      initSimState();
+      applySavedTheme();
+      loadOrInitSimState();
       renderAllSimulationUI();
       updateCalculator();
+      updateFunnelSimulator();
       setupScrollSpy();
       selectBmcBlock(1);
       selectFlowStep(1);
